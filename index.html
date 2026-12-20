@@ -128,15 +128,73 @@ body.lunar .top .tabs button{padding-inline:4px}
 #fleet .roverRow b{margin-top:3px}
 #fleet .roverRow button{padding:8px}
 #roverDash{font:700 14px Consolas;color:#87ffb5;line-height:1.7}
+#bindMenu{padding:0;width:min(740px,95vw);max-width:95vw;max-height:92dvh;background:#0a100d;border:1px solid #33473a;box-shadow:0 16px 80px #000b}
+#bindMenu[open]{display:flex;flex-direction:column}
+#bindMenu::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.bindTop,.bindFoot{display:flex;align-items:center;gap:10px;padding:16px 22px}
+.bindTop{justify-content:space-between}
+.bindTop small,#bindGrid h3{font:700 11px Consolas,monospace;color:#6ffa9d;letter-spacing:1.1px}
+.bindTop h2{font-size:25px;margin:4px 0 0}
+#bindNotice{background:#12261b;color:#bafbd0;padding:12px 22px;font-size:13px;line-height:1.4}
+#bindGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;padding:12px 22px 20px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#366d49 transparent}
+#bindGrid h3{margin:8px 0;text-transform:uppercase}
+#bindGrid button{width:100%;background:none;justify-content:space-between;font-size:13px;font-weight:500;border:0;border-top:1px solid #23332a;border-radius:0;padding:6px 3px;text-align:left}
+#bindGrid button:hover,#bindGrid button:focus-visible{background:#172c20}
+#bindGrid b{font:700 13px Consolas,monospace;text-align:center;min-width:51px;padding:5px 9px;border:1px solid #456350;border-bottom-width:3px;border-radius:6px;background:#19271f;white-space:nowrap}
+#bindGrid .custom b{color:#5df989;border-color:#38884f}
+#bindGrid .capture b{color:#06170c;background:#57fc8d;border-color:#23bd58}
+.bindFoot{border-top:1px solid #28392c;padding-block:14px}
+#bindReset{margin-right:auto;color:#c5d6cb}
+#bindOpen{color:#a4ffbf}
+@media(max-width:620px){#bindGrid{grid-template-columns:1fr;gap:5px}.bindFoot{padding:10px;gap:5px}.bindFoot button{padding:10px 7px;font-size:12px}header{flex-wrap:wrap}}
+#roadTools #dragStrip{color:#77ffa1;border-color:#429a60}
+#strip[hidden]+#dragStrip{display:none}
+.stage.racing :is(.overlay,#note,#reverse,#strip){display:none!important}
+.stage.racing #roadTools{top:auto;bottom:10px;right:10px;left:auto}
+.stage.racing #roadTools #dragStrip{display:flex}
+#raceSlip{width:min(570px,96vw);max-width:96vw;padding:clamp(12px,3vw,24px);background:#0a110e;border:1px solid #354e40}
+#raceSlip::backdrop{background:#010805ab;backdrop-filter:blur(3px)}
+#raceSlip>small{font:bold 12px Consolas,monospace;color:#76ff9b}
+#raceSlip h2{margin:12px 0 4px;font-size:30px}
+#dragMargin{color:#c6decf}
+#raceSlip table{border-collapse:collapse;width:100%;margin:18px 0 10px;font:clamp(11px,2.6vw,14px) Consolas,monospace;text-align:right}
+#raceSlip :is(th,td){padding:8px 5px;border-bottom:1px solid #233529}
+#raceSlip th{text-transform:uppercase;color:#b9ccbf;font-size:11px}
+#raceSlip :is(td,th):nth-child(2){text-align:left}
+#raceSlip td small{display:block;color:#adc1b3;font:11px Arial;margin-top:2px}
+#raceSlip .myRun{background:#133921;color:#8dffb0}
+#raceSlip p{font-size:12px;color:#b9ccbf;line-height:1.45}
+#raceSlip button{flex:1}
+#rivalSheet{margin:14px 0;border-block:1px solid #2c4035}
+#rivalSheet summary{cursor:pointer;padding:9px 3px;font-size:13px;color:#deeae2}
+#rivalSheet summary:hover{background:#182921}
+#rivalSheet strong{float:right;font:700 12px Consolas;color:#b3facc}
+#rivalSheet details div{padding:0 14px 10px;color:#b8cbbf;font-size:12px;line-height:1.6}
+#rivalSheet details+details{border-top:1px solid #203026}
+@media(max-width:460px){#rivalSheet strong{display:block;float:none;margin-left:16px}}
+@media(max-width:630px){#roadTools{max-width:95%;flex-wrap:wrap;justify-content:flex-end;gap:4px}#roadTools button{padding:7px;font-size:11px}#raceSlip :is(td,th){padding:7px 2px}}
+#tuneSearch{display:flex;align-items:center;gap:5px;background:#090f0b;border:1px solid #2c4334;border-radius:7px;margin:4px 0 8px;padding:0 8px}
+#tuneSearch:focus-within{border-color:#54f084}
+#findTune{background:none;border:0;color:white;padding:8px 0;width:100%;outline:none;font:13px Arial}
+#clearFind{background:transparent;border:none;padding:5px;color:#90e8ae}
+#foundTunes,.finding #rack,.finding #pages,.finding #advanced{display:none!important}
+#builder.finding #foundTunes{display:block!important;overflow:auto;height:380px;padding-right:7px;scrollbar-color:#356546 #0b110e;scrollbar-width:thin}
+#foundTunes small{color:#83dca1;font-size:10px}#foundTunes label{margin-top:3px}
+#energyLive{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0a1d18;font:bold 12px Consolas;color:#70ffb0}
+#energyLive[hidden],.onFoot #energyLive{display:none}
+#energyLive div{flex:1;background:#244336;height:5px;border-radius:4px;overflow:hidden}
+#energyLevel{display:block;height:100%;background:#53ffc1}
+#energyFlow{color:#c6fdf0}
 </style>
-<main><header><div class=brand><i></i><span>GREEN LINE <em>AUTO</em></span></div><div class=flex><select id=graphics aria-label="Graphics quality" title="Graphics quality"><option value=0>Performance</option><option value=1>Enhanced</option><option value=2>Ultra detail</option></select><button id=audio class=primary>◖)) &nbsp; Enable sound</button><button id=guide>Controls</button></div></header>
-<div class=garage><select id=examples aria-label="Starter build"><option>Street V8 · Roots</option><option>Inline 6 · Twin turbo</option><option>Rally flat 4 · Turbo</option><option>V12 · Naturally aspirated</option><option>Drag V8 · Twin-screw</option><option>Inline 4 · Twincharged</option><option>Street 2-rotor · Turbo</option><option>Track 3-rotor · Bridge port</option><option>Race 4-rotor · Peripheral</option><option>Aircraft radial 5</option><option>Aircraft radial 7</option><option>Aircraft radial 9 · Blower</option><option>Aircraft flat 6</option></select><button id=loadPreset>Apply build</button><select id=airChoice aria-label="Aircraft and rockets"><option>High-wing trainer</option><option>Sport monoplane</option><option>Swift J2 · Jet trainer</option><option>Vector T4 · Twin jet</option><option>Vortex X1 · Supersonic</option><optgroup label="Rocket ships"><option>Pico R1 · Research</option><option>Mammoth R3 · Heavy</option><option>Halo RX · Crew</option></optgroup></select><button id=boats>Boats</button><button id=rockets>Rockets</button><span></span><select id=slot aria-label="Local save slot"><option>Slot 1</option><option>Slot 2</option><option>Slot 3</option><option>Slot 4</option></select><button id=save>Save</button><button id=recall>Load</button></div><div class=layout><article><div class="top split"><div class=tabs><button id=bench class=on>Engine stand</button><button id=garageView>Garage</button><button id=drive>Free roam</button><button id=cab>Cockpit</button><button id=fly>Fly</button><button id=walk title="Walk on foot (X)">Walk</button></div><button id=wide title="Toggle expanded view (V)">Expand ↗</button><div class=status id=status>ENGINE ON</div></div>
-<div class=stage id=stage><canvas id=view></canvas><div id=walkActions hidden><button id=board>Get in · E</button><button hidden id=walkHood>Open hood · H</button><button id=door>Outside · G</button><button hidden id=roverBoost>Boost · Shift</button><button hidden id=roverStop>Brake</button><button hidden id=roverCam>Cab · C</button><div id=walkPad><button id=walkA>◀</button><button id=walkW>▲</button><button id=walkS>▼</button><button id=walkD>▶</button></div></div><div class=overlay><small id=spec></small><h1 id=name></h1></div><div id=roadTools><button hidden id=enterShop>Enter garage · G</button><button hidden id=centreRoad title="Reset orbit camera">Recenter</button><button hidden id=strip>Airfield</button><button id=reverse>Reverse</button><button hidden id=moonFlight>Moon landing</button><button hidden id=guideMoon>Assist on</button><button hidden id=warp>Time ×1</button><button id=cam>Chase</button></div><div id=tools3><button id=focusBay hidden>Engine bay</button><button id=hood>Open hood</button><button id=shell>Show block</button><button id=inspect>Slow motion</button><button id=orbit>Orbit</button><button id=home title="Reset camera" aria-label="Reset camera">↺</button></div><button id=shopWide hidden>Workshop view</button><button id=garageKind hidden>Show plane</button><button id=explode hidden>Explode</button><div id=note></div></div>
+<main><header><div class=brand><i></i><span>GREEN LINE <em>AUTO</em></span></div><div class=flex><select id=graphics aria-label="Graphics quality" title="Graphics quality"><option value=0>Performance</option><option value=1>Enhanced</option><option value=2>Ultra detail</option></select><button id=audio class=primary>◖)) &nbsp; Enable sound</button><button id=bindOpen title="Change keyboard controls (F2)">Key binds</button><button id=guide>Controls</button></div></header>
+<div class=garage><select id=examples aria-label="Starter build"><option>Street V8 · Roots</option><option>Inline 6 · Twin turbo</option><option>Rally boxer 4 · Turbo</option><option>V12 · Naturally aspirated</option><option>Drag V8 · Twin-screw</option><option>Inline 4 · Twincharged</option><option>Street 2-rotor · Turbo</option><option>Track 3-rotor · Bridge port</option><option>Race 4-rotor · Peripheral</option><option>Aircraft radial 5</option><option>Aircraft radial 7</option><option>Aircraft radial 9 · Blower</option><option>Aircraft flat 6</option><option>W16 · Twin turbo ERS</option><option>V16 · Track edition</option><option>Boxer 8 · Flywheel KERS</option></select><button id=loadPreset>Apply build</button><select id=airChoice aria-label="Aircraft and rockets"><option>High-wing trainer</option><option>Sport monoplane</option><option>Swift J2 · Jet trainer</option><option>Vector T4 · Twin jet</option><option>Vortex X1 · Supersonic</option><optgroup label="Rocket ships"><option>Pico R1 · Research</option><option>Mammoth R3 · Heavy</option><option>Halo RX · Crew</option></optgroup><optgroup label="Helicopters"><option>Scout H2 · Helicopter</option><option>Utility H4 · Helicopter</option></optgroup></select><button id=boats>Boats</button><button id=rockets>Rockets</button><span></span><select id=slot aria-label="Local save slot"><option>Slot 1</option><option>Slot 2</option><option>Slot 3</option><option>Slot 4</option></select><button id=save>Save</button><button id=recall>Load</button></div><div class=layout><article><div class="top split"><div class=tabs><button id=bench class=on>Engine stand</button><button id=garageView>Garage</button><button id=drive>Free roam</button><button id=cab>Cockpit</button><button id=fly>Fly</button><button id=walk title="Walk on foot (X)">Walk</button></div><button id=wide title="Toggle expanded view (V)">Expand ↗</button><div class=status id=status>ENGINE ON</div></div>
+<div class=stage id=stage><canvas id=view></canvas><div id=walkActions hidden><button id=board>Get in · E</button><button hidden id=walkHood>Open hood · H</button><button id=footCam>First person · C</button><button id=door>Outside · G</button><button hidden id=roverBoost>Boost · Shift</button><button hidden id=roverStop>Brake</button><button hidden id=roverCam>Cab · C</button><div id=walkPad><button id=walkA>◀</button><button id=walkW>▲</button><button id=walkS>▼</button><button id=walkD>▶</button></div></div><div class=overlay><small id=spec></small><h1 id=name></h1></div><div id=roadTools><button hidden id=enterShop>Enter garage · G</button><button hidden id=centreRoad title="Reset orbit camera">Recenter</button><button hidden id=strip>Airfield</button><button id=dragStrip>Drag Strip</button><button id=reverse>Reverse</button><button hidden id=moonFlight>Moon landing</button><button hidden id=guideMoon>Assist on</button><button hidden id=warp>Time ×1</button><button id=cam>Chase</button></div><div id=tools3><button id=focusBay hidden>Engine bay</button><button id=hood>Open hood</button><button id=shell>Show block</button><button id=inspect>Slow motion</button><button id=orbit>Orbit</button><button id=home title="Reset camera" aria-label="Reset camera">↺</button></div><button id=shopWide hidden>Workshop view</button><button id=garageKind hidden>Show plane</button><button id=explode hidden>Explode</button><div id=note></div></div>
 <div class=strip><div id=bar></div></div>
 <div class=metrics><div><b id=rpm></b><small id=rateLabel>RPM</small></div><div><b id=speed>0</b><small id=speedUnit>km/h</small></div><div><b id=gear>N</b><small id=unit0>Gear</small></div><div><b id=power></b><small id=unit1>hp</small></div><div><b id=torque></b><small id=unit2>Nm</small></div><div><b id=temp></b><small id=unit3>Oil °C</small></div></div>
 <div class=live><div><small id=unit4>Boost</small><b id=psiLive></b></div><div><small id=unit5>Intake</small><b id=iat></b></div><div><small id=unit6>Inj. duty</small><b id=usage></b></div><div><small id=unit7>Belt loss</small><b id=draw></b></div><div><small id=fuelLabel>Fuel</small><b id=lph></b></div><div><small id=unit8>Tires</small><b id=rubber></b></div></div><div class=pedals><button id=lock>Hold throttle</button><button id=ignition>Stop</button><button class=narrow id=left hidden>◀</button><button class=narrow id=right hidden>▶</button><button id=liftUp hidden>Pitch +</button><button id=liftDown hidden>Pitch −</button><button id=subBoost hidden>Boost ⇧</button><button id=brake hidden>Brake <kbd>S</kbd></button><button class=primary id=gas>Hold to rev <kbd>W</kbd></button><button id=down hidden>−</button><button id=up hidden>+</button></div>
+<div id=energyLive hidden><b id=energyState></b><div><i id=energyLevel></i></div><span id=energyFlow></span></div>
 <div class="split sliders"><label>Throttle <input id=pedal type=range min=5 max=100 value=100 step=5><output id=pct>100%</output></label><label>Volume <input type=range id=volume min=0 max=100 value=45><output id=vol>45%</output></label></div><div class=muted id=tip></div></article>
-<aside><section hidden id=fleet><small>GREEN LINE AUTO</small><h2 id=place>Garage</h2><div id=bays></div><p id=footGuide>Walk with <b>W A S D</b> or the arrows below the view. Drag to look around or turn with ← →. Hold Shift to run.</p><p id=walkHelp>Press <b>H</b> beside a car for the hood, or <b>E</b> to get in or use the engine stand. <b>X</b> returns to your current build.</p></section><div class=tabs id=sideTabs><button id=tuning class=on>Build sheet</button><button id=statsTab>Live telemetry</button></div>
+<aside><section hidden id=fleet><small>GREEN LINE AUTO</small><h2 id=place>Garage</h2><div id=bays></div><p id=footGuide>Walk with <b>W A S D</b> or the arrows below the view. Drag to look around or turn with ← →. Hold Shift to run. Press C for first or third person.</p><p id=walkHelp>Press <b>H</b> beside a car for the hood, or <b>E</b> to get in or use the engine stand. <b>X</b> returns to your current build.</p></section><div class=tabs id=sideTabs><button id=tuning class=on>Build sheet</button><button id=statsTab>Live telemetry</button></div>
 <section id=instruments hidden><div id=navMoon hidden>
 <div class="split"><small>LUNAR NAVIGATION</small><span id=flightMode></span></div>
 <canvas id=navMap width=600 height=280></canvas>
@@ -146,14 +204,36 @@ body.lunar .top .tabs button{padding-inline:4px}
 </div><div class=split><small>Last 10 seconds</small><span id=runState>Idle</span></div><canvas id=trace></canvas><div class=legend><span style="color:#50fa80" id=traceRate>RPM</span><span>Throttle</span><span style="color:#5edaff" id=traceUnit>Boost</span></div>
 <div id=statBody></div><p>Traces show each signal as a share of its limit. Torque cut shows the estimated torque reduction from combustion protection.</p></section>
 <section id=builder><div class=split><h2 id=customTitle>Customize</h2><button id=advanced>Advanced ›</button><button style="padding:5px 9px;margin-bottom:12px;font-size:11px" id=reset>Reset build</button></div><div id=carPower><button id=regular>Engine only</button><button id=swapMotor>Jets only</button><button id=rocketCar>Rocket car</button><button id=combine>Engine + jets</button></div>
-<button id=mountTab hidden>Jet mounts</button><div id=pages class=tabs></div><div id=rack><section id=marine hidden><div id=seaInfo></div><p id=seaInstructions>Open Engine, Boost or Fuel to tune every motor. Follow the gold arrow through six buoy gates.</p></section><section id=mountPanel hidden><button id=rcFit>Fit rocket motors</button><button id=xFit>Fit X1 supersonic core</button><div id=podControls></div><div id=podPositions></div><div id=assistControl></div><p id=balanceNote></p><div class=podTools><button hidden id=tuneRC>Tune motors</button><button id=inspectPods>Inspect turbine</button><button id=fitPods>View car</button></div></section><section id=rocketPanel hidden><div id=mission></div><div class=moonRow><button id=launch>Launch flight</button><button id=moonTrip>Moon landing</button></div><div id=lunarTools hidden><div class=moonRow><button id=moonTune>Landing gear</button><button id=moonHull>Airframe</button><button id=moonStock>Power</button></div><div id=moonLanding></div><div id=moonStyle><div id=skinPick><small>HULL FINISH</small><div id=paintChips></div></div></div></div><div id=mainRocket></div></section><section id=jetPanel hidden><div hidden id=rcPanel></div><div id=jetDesign></div><p id=jetMatch></p><button id=jetInspect>Inspect turbine</button><button id=jetPlane>Show airframe</button></section></div><div class=chart><div class=split><small style="color:#48f87b" id=peak></small><small style="color:#c6f6b0" id=peakT></small></div><canvas id=curve></canvas><div id=advice></div><p id=summary></p></div></section></aside></div>
+<button id=mountTab hidden>Jet mounts</button><div id=tuneSearch><input id=findTune type=search placeholder="Search sliders and settings" aria-label="Search sliders and settings" autocomplete=off><button id=clearFind title="Clear search">×</button></div><div id=foundTunes></div><div id=pages class=tabs></div><div id=rack><section id=marine hidden><div id=seaInfo></div><p id=seaInstructions>Open Engine, Boost or Fuel to tune every motor. Follow the gold arrow through six buoy gates.</p></section><section id=mountPanel hidden><button id=rcFit>Fit rocket motors</button><button id=xFit>Fit X1 supersonic core</button><div id=podControls></div><div id=podPositions></div><div id=assistControl></div><p id=balanceNote></p><div class=podTools><button hidden id=tuneRC>Tune motors</button><button id=inspectPods>Inspect turbine</button><button id=fitPods>View car</button></div></section><section id=rocketPanel hidden><div id=mission></div><div class=moonRow><button id=launch>Launch flight</button><button id=moonTrip>Moon landing</button></div><div id=lunarTools hidden><div class=moonRow><button id=moonTune>Landing gear</button><button id=moonHull>Airframe</button><button id=moonStock>Power</button></div><div id=moonLanding></div><div id=moonStyle><div id=skinPick><small>HULL FINISH</small><div id=paintChips></div></div></div></div><div id=mainRocket></div></section><section id=jetPanel hidden><div hidden id=rcPanel></div><div id=jetDesign></div><p id=jetMatch></p><button id=jetInspect>Inspect turbine</button><button id=jetPlane>Show airframe</button></section></div><div class=chart><div class=split><small style="color:#48f87b" id=peak></small><small style="color:#c6f6b0" id=peakT></small></div><canvas id=curve></canvas><div id=advice></div><p id=summary></p></div></section></aside></div>
 <div class="foot split"><span>Interactive simulation · Estimated crank output · Simplified vehicle physics</span><div class=flex><span id=record>0–100 km/h &nbsp; —</span><button id=restart>Reset run ↻</button></div></div></main>
-<dialog id=help><h2>Marine</h2><p>Boats → Vessel selects a hull. W powers the engine, S slows, A and D steer. Hold Shift to fire the rockets on Firewake or Abyss. Use ↓ to dive and ↑ to surface in either submarine. R returns to the marina.</p><h2>Lunar rovers</h2><p>After touchdown, select Rovers or walk up to a vehicle and press E. Drive with W and S, steer with A and D, and brake with Space. C switches cameras. Stop and press X to get out. R returns a stranded rover to the base. Choose Engine stand to inspect your motor in the lunar workshop.</p><h2>Lunar base</h2><p>Choose Rockets and Moon landing for an assisted approach to Base. Select Ridge or Basin under Navigation, then fly to your target. The score rewards a centered, gentle landing with little drift. Drag to orbit, scroll to zoom and double-click to reset the camera. You can also transfer above 100 km. W burns upward, S engages landing assist, A/D move sideways, and ↑/↓ move forward and back. Land gently, then use X to walk and E to board. Follow the green lights into the garage or press G after landing. Use the lunar garage to modify your ship, then choose Return to pad or Earth.</p><h2>Rocket car</h2><p>Choose Rocket car for twin rear motors, or select Fit rocket motors under Jet mounts to keep your layout. Engine + rockets keeps the piston or rotary engine. W fires the motors, S cuts thrust and brakes, and R resets the run with a full tank. Garage tests use an external supply.</p><h2>Rocket flight</h2><p>Choose Rockets and pick a ship. Fit the fictional Pulse 20 boosters for a hypersonic climb. Select Launch flight and hold W. Use ↑ to tilt forward, ↓ to straighten and A/D to steer. Release W to coast. S cuts power and requests a parachute on descent. Space begins at 100 km. Use Time to speed up a long coast, or R to reset.</p><h2>On foot</h2><p>Stop on the ground and press X to get out. In Garage, press X to see your saved vehicles. Walk with WASD, drag to look, hold Shift to run and use E to get in. Walk through the open bay to go outside or come back in. Press H beside a parked car to open or close its hood. Save a plane while viewing it in the hangar or flying.</p><h2>Supersonic cars</h2><p>Choose Jets only or Engine + jets. Under Jet mounts, fit the X1 supersonic core. With afterburner armed, hold W at full throttle down a straight road. Keep left and right thrust balanced.</p><h2>Workshop</h2><p>Choose Workshop view in Garage to see the whole bay. Drag to look around and scroll to zoom.</p><h2>Free roam</h2><p>Drag the scene to orbit the car, scroll or pinch to zoom and double-click to return to chase view. The Green Line Auto garage is on the right after the starting point. Roll slowly into the center bay below 21 km/h, or stop on the forecourt and press G to enter.</p><h2>Supersonic flight</h2><p>Select Vortex X1, choose Fly and hold W with the throttle at 100%. Watch the Mach gauge for the shock wave. Enable sound for the double boom. Slow below Mach 0.97 to trigger another crossing.</p><h2>Jet cars</h2><p>Choose Jets only or Engine + jets on the build sheet. Open Jet mounts &amp; tuning to position up to four turbines. An uneven layout pulls sideways. Hybrid mode combines wheel drive and jet thrust on W, with a separate jet throttle limit. W builds thrust, S dumps thrust and brakes, and F engages a reverse deflector when stopped. Use Engine only to return to your original powertrain.</p><h2>Jets</h2><p>Select the Swift or Vector aircraft above the simulator. Use Engine stand to inspect a turbine and Garage to see the aircraft. Hold W to spool up and take off. With afterburner armed, use full throttle for reheat. Release W early on approach, hold S for the airbrake and use ↓ to descend. Touch down wings level below 4.8 m/s descent.</p><h2>At the wheel</h2><p>Impacts with traffic and scenery can dent the body, reduce grip and power, or wreck the vehicle. Watch DMG below the map. Press R to repair and restart. Keep wings level near the ground.</p><p>Hold W or ↑ to open the throttle. Set the Throttle slider to limit pedal travel. Release to coast. Use S or ↓ to brake and A / D or ← / → to steer. Touch controls support multiple fingers.</p><p>On the engine stand, hold Space for slow motion while inspecting the cutaway. The sound and RPM stay at real speed. Orange shows ignition, blue shows intake. Drag the 3D engine to rotate it, scroll or pinch to zoom, and double-click to reset the camera. Use Show block to see the exterior.</p><p>Fly uses the selected engine and plane. Hold W to accelerate for assisted takeoff. Use A and D to bank, ↑ to climb and ↓ to descend. Release W to glide. S slows the plane and brakes on the ground. R restarts on the runway. C swaps between chase and instruments. In Free roam, Airfield moves the car beside that same runway. Materials adjust modeled weight and heat. Engines are uniformly scaled to the available bay. Choose Advanced in any build category for extra controls. Aircraft layouts are experimental car conversions, scaled to fit the engine bay. Rotary displacement is per rotor times rotor count. Press V for the expanded view. In Garage, press H to open the hood, then drag or zoom to inspect your running build. Body, Suspension and Exhaust customize the car. In Free roam, follow the map or explore off road. Stop and press F to change direction. C cycles cameras. Choose Cockpit for a driver’s-eye view. Reverse shows the view behind you. Press T to switch between the build sheet and live telemetry. R clears trip data. Manual gearboxes use Q and E to shift with an automatic clutch. Downshifts that would overrev are blocked. R resets the run.</p><p>On the stand, Hold throttle locks the pedal at the slider setting while you tune. Release it with a second click. On the road, changing parts resets the car and acceleration timer. Save and Load use the selected browser storage slot. The chart shows full throttle estimates. Passing traffic is visual only. Aircraft top out at 600 m above ground. Fuel, compression and boost affect knock protection. Tires affect launch, cornering and braking.</p><p>Start at low speaker volume. Enable sound to hear the engine, or use the throttle to start audio.</p><button class=primary onclick="this.parentElement.close()">Got it</button></dialog>
+<dialog id="raceSlip" aria-labelledby="dragTitle">
+<small>GREEN LINE AUTO &nbsp; / &nbsp; ¼ MILE &nbsp; · &nbsp; 402.336 m</small>
+<h2 id="dragTitle"></h2><div id="dragMargin"></div>
+<table><thead><tr><th>#</th><th>Driver</th><th>RT</th><th>ET</th><th>Total</th><th>km/h</th></tr></thead><tbody id="dragRows"></tbody></table>
+<p>Times in seconds. Total time starts at green and includes reaction time (RT) and elapsed time from launch (ET). Speed is measured at the finish.</p>
+<small>OPPONENT BUILDS</small><div id="rivalSheet"></div>
+<div class="flex"><button class="primary" id="dragAgain">New lineup ↻</button><button id="dragExit">Free roam</button></div>
+</dialog>
+<dialog id="bindMenu" aria-labelledby="bindHeading">
+<div class="bindTop"><div><small>GREEN LINE AUTO &nbsp; / &nbsp; INPUT</small><h2 id="bindHeading">Key bindings</h2></div><button id="bindClose" aria-label="Close key bindings">✕</button></div>
+<div id="bindNotice" role="status" aria-live="polite"></div>
+<div id="bindGrid"></div>
+<div class="bindFoot"><button id="bindReset">Restore defaults</button><button id="bindCancel">Cancel</button><button class="primary" id="bindSave">Save keys</button></div>
+</dialog>
+<dialog id=help><button id=bindGuide>Key bindings · F2</button><h2>Engine placement</h2><p>In Engine, pick front, mid or rear placement. Press H in the garage or beside a parked car to open the matching hood. Select Engine bay to look inside. Mid and rear installations move 8 and 14 percentage points of the base front load to the rear axle.</p><h2>Power recovery</h2><p>In Drivetrain, choose battery KERS, flywheel KERS or braking plus exhaust recovery. The energy bar shows stored charge. Brake to recharge and accelerate above the deployment threshold for extra wheel power. Reset run restores the starting charge. The HP gauge reports engine output separately.</p><h2>Drag strip</h2><p>In Free roam, select Drag Strip beside Airfield. Wait for three amber lights and launch on green with W. An early press locks the throttle until you release it. Lane assist keeps the car straight. Use Q and E with a manual gearbox. R draws a new lineup of garage builds. Expand a driver in the results to inspect the parts. The race ends at 402.336 metres or after 60 seconds.</p><h2>Helicopters</h2><p>Select Scout H2 or Utility H4 in the aircraft menu, then Fly. Hold W for vertical takeoff. Release to hover. ↑ and ↓ tilt forward and back, A and D turn. Slow to a hover before holding S to land. C switches cameras. The rotor governor uses your current engine. If lift is low, reduce payload or increase engine power.</p><h2>Marine</h2><p>Boats → Vessel selects a hull. Engine → Boat engine selects a marine powerplant. W powers the engine, S slows, A and D steer. Hold Shift to fire the rockets on Firewake or Abyss. Use ↓ to dive and ↑ to surface in either submarine. R returns to the marina.</p><h2>Lunar rovers</h2><p>After touchdown, select Rovers or walk up to a vehicle and press E. Drive with W and S, steer with A and D, and brake with Space. C switches cameras. Stop and press X to get out. R returns a stranded rover to the base. Choose Engine stand to inspect your motor in the lunar workshop.</p><h2>Lunar base</h2><p>Choose Rockets and Moon landing for an assisted approach to Base. Select Ridge or Basin under Navigation, then fly to your target. The score rewards a centered, gentle landing with little drift. Drag to orbit, scroll to zoom and double-click to reset the camera. You can also transfer above 100 km. W burns upward, S engages landing assist, A/D move sideways, and ↑/↓ move forward and back. Land gently, then use X to walk and E to board. Follow the green lights into the garage or press G after landing. Use the lunar garage to modify your ship, then choose Return to pad or Earth.</p><h2>Rocket car</h2><p>Choose Rocket car for twin rear motors, or select Fit rocket motors under Jet mounts to keep your layout. Engine + rockets keeps the piston or rotary engine. W fires the motors, S cuts thrust and brakes, and R resets the run with a full tank. Garage tests use an external supply.</p><h2>Rocket flight</h2><p>Choose Rockets and pick a ship. Fit the fictional Pulse 20 boosters for a hypersonic climb. Select Launch flight and hold W. Use ↑ to tilt forward, ↓ to straighten and A/D to steer. Release W to coast. S cuts power and requests a parachute on descent. Space begins at 100 km. Use Time to speed up a long coast, or R to reset.</p><h2>On foot</h2><p>Stop on the ground and press X to get out. In Garage, press X to see your saved vehicles. Walk with WASD, drag to look, hold Shift to run and use E to get in. Walk through the open bay to go outside or come back in. Press H beside a parked car to open or close its hood. Save a plane while viewing it in the hangar or flying.</p><h2>Supersonic cars</h2><p>Choose Jets only or Engine + jets. Under Jet mounts, fit the X1 supersonic core. With afterburner armed, hold W at full throttle down a straight road. Keep left and right thrust balanced.</p><h2>Workshop</h2><p>Choose Workshop view in Garage to see the whole bay. Drag to look around and scroll to zoom.</p><h2>Free roam</h2><p>Drag the scene to orbit the car, scroll or pinch to zoom and double-click to return to chase view. The Green Line Auto garage is on the right after the starting point. Roll slowly into the center bay below 21 km/h, or stop on the forecourt and press G to enter.</p><h2>Supersonic flight</h2><p>Select Vortex X1, choose Fly and hold W with the throttle at 100%. Watch the Mach gauge for the shock wave. Enable sound for the double boom. Slow below Mach 0.97 to trigger another crossing.</p><h2>Jet cars</h2><p>Choose Jets only or Engine + jets on the build sheet. Open Jet mounts &amp; tuning to position up to four turbines. An uneven layout pulls sideways. Hybrid mode combines wheel drive and jet thrust on W, with a separate jet throttle limit. W builds thrust, S dumps thrust and brakes, and F engages a reverse deflector when stopped. Use Engine only to return to your original powertrain.</p><h2>Jets</h2><p>Select the Swift or Vector aircraft above the simulator. Use Engine stand to inspect a turbine and Garage to see the aircraft. Hold W to spool up and take off. With afterburner armed, use full throttle for reheat. Release W early on approach, hold S for the airbrake and use ↓ to descend. Touch down wings level below 4.8 m/s descent.</p><h2>At the wheel</h2><p>Impacts with traffic and scenery can dent the body, reduce grip and power, or wreck the vehicle. Watch DMG below the map. Press R to repair and restart. Keep wings level near the ground.</p><p>Hold W or ↑ to open the throttle. Set the Throttle slider to limit pedal travel. Release to coast. Use S or ↓ to brake and A / D or ← / → to steer. Touch controls support multiple fingers.</p><p>On the engine stand, hold Space for slow motion while inspecting the cutaway. The sound and RPM stay at real speed. Orange shows ignition, blue shows intake. Drag the 3D engine to rotate it, scroll or pinch to zoom, and double-click to reset the camera. Use Show block to see the exterior.</p><p>Fly uses the selected engine and plane. Hold W to accelerate for assisted takeoff. Use A and D to bank, ↑ to climb and ↓ to descend. Release W to glide. S slows the plane and brakes on the ground. R restarts on the runway. C swaps between chase and instruments. In Free roam, Airfield moves the car beside that same runway. Materials adjust modeled weight and heat. Engines are uniformly scaled to the available bay. Choose Advanced in any build category for extra controls. Aircraft layouts are experimental car conversions, scaled to fit the engine bay. Rotary displacement is per rotor times rotor count. Press V for the expanded view. In Garage, press H to open the hood, then drag or zoom to inspect your running build. Body, Suspension and Exhaust customize the car. In Free roam, follow the map or explore off road. Stop and press F to change direction. C cycles cameras. Choose Cockpit for a driver’s-eye view. Reverse shows the view behind you. Press T to switch between the build sheet and live telemetry. R clears trip data. Manual gearboxes use Q and E to shift with an automatic clutch. Downshifts that would overrev are blocked. R resets the run.</p><p>On the stand, Hold throttle locks the pedal at the slider setting while you tune. Release it with a second click. On the road, changing parts resets the car and acceleration timer. Save and Load use the selected browser storage slot. The chart shows full throttle estimates. Passing traffic is visual only. Aircraft top out at 600 m above ground. Fuel, compression and boost affect knock protection. Tires affect launch, cornering and braking.</p><p>Start at low speaker volume. Enable sound to hear the engine, or use the throttle to start audio.</p><button class=primary onclick="this.parentElement.close()">Got it</button></dialog>
 <script>
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),tau=Math.PI*2,{sin,cos,abs,max,min,round,pow}=Math
-const designs=[['Inline 3',3,76,82,10.5,6700],['Inline 4',4,86,86,11,7300],['Inline 6',6,86,86,10.2,7200],['Flat 4',4,94,86,10,7000],['Flat 6',6,102,81,12,8400],['V6',6,95,86,10.8,7100],['V8 cross-plane',8,103,92,10.5,6800],['V8 flat-plane',8,94,81,12,8700],['V10',10,84,92,11.8,8500],['V12',12,89,79,11.5,8300],
+const designs=[['Inline 3',3,76,82,10.5,6700],['Inline 4',4,86,86,11,7300],['Inline 6',6,86,86,10.2,7200],['Boxer 4 · Flat 4',4,94,86,10,7000],['Boxer 6 · Flat 6',6,102,81,12,8400],['V6',6,95,86,10.8,7100],['V8 cross-plane',8,103,92,10.5,6800],['V8 flat-plane',8,94,81,12,8700],['V10',10,84,92,11.8,8500],['V12',12,89,79,11.5,8300],
 ['Wankel · 2 rotors',2,86,86,9.4,9000],['Wankel · 3 rotors',3,86,86,9.4,9500],['Wankel · 4 rotors',4,86,86,10,10000],
 ['Aircraft radial 5',5,104,108,8,3600],['Aircraft radial 7',7,108,110,7.8,3300],['Aircraft radial 9',9,114,114,7.5,3000],['Aircraft flat 6',6,112,110,8.5,3200]]
+designs.push(['W8',8,84,90,10,7200],['W12',12,84,90,10.5,7200],['W16',16,86,86,9,7400],['V16',16,88,86,10.5,7800],
+ ['Boxer 2',2,101,73,11,7800],['Boxer 8',8,92,78,11,8400],['Boxer 12',12,85,74,11.5,8700],['Boxer 16',16,82,72,11,8800])
+designs.push(['Parallel twin',2,88,76,11,9200],['Inline 5',5,82,93,10,7000],['Straight 8',8,84,96,9,5600],
+ ['V-twin · 90°',2,106,89,11,7600],['V4 · 90°',4,90,68,12,10200],['V14',14,86,78,10,8100],
+ ['W20',20,82,76,10,7700],['W24',24,80,72,10,8000])
+function wMotor(){return cfg.layout>=17&&cfg.layout<=19||cfg.layout===31||cfg.layout===32}
+function boxer(){return cfg.layout===3||cfg.layout===4||cfg.layout>=21&&cfg.layout<=24}
+function bankCount(){return wMotor()?4:cfg.layout<3||cfg.layout>=25&&cfg.layout<=27||rotary()||radial()?1:2}
 let walker=null
 let cfg={},fields={},road=false,on=true,rev=850,v=0,pos=0,lateral=0,drift=0,gear=0,throttle=0,phase=0,heat=72,shift=0,elapsed=0,record=0,spin=false,cut=false,slow=false,keys={},pressed={},liters,limit,idle,n,rows,knock,ratios,peakT,peakP,off=false,boost=0,clock=0,notice='',until=0
 let flying=false,alt=0,climb=0,bankAngle=0,attitude=0,prop=0,stall=false,crashed=false,airHold=false,airborne=false,flightLog='',maxAlt=0
@@ -381,7 +461,7 @@ function boatSetup(){
  $('seaDrive').parentElement.hidden=isSub()
  $('seaTank').parentElement.hidden=$('seaThrust').parentElement.hidden=!hasMarineRockets()
  $('seaBallast').parentElement.hidden=!isSub()
- $('seaInstructions').textContent=isRocketSub()?'Hold Shift or Boost to fire both rockets. ↓ dives, ↑ surfaces. R refills at the marina.':isSub()?'Hold ↓ to dive and ↑ to surface. Release to hold depth. C switches to the observation window.':isFireboat()?'Hold Shift or Boost for twin rockets. R refills at the marina.':'Select a marine engine or tune your own in Engine, Boost and Fuel. Follow the arrow through six gates.'
+ $('seaInstructions').textContent=keyHint(isRocketSub()?'Hold Shift or Boost to fire both rockets. ↓ dives, ↑ surfaces. R refills at the marina.':isSub()?'Hold ↓ to dive and ↑ to surface. Release to hold depth. C switches to the observation window.':isFireboat()?'Hold Shift or Boost for twin rockets. R refills at the marina.':'Select a boat engine or tune your own in Engine, Boost and Fuel. Follow the arrow through six gates.')
 
 }
 function marineStep(dt,tor,load,brake){
@@ -618,12 +698,57 @@ if(!hybrid()){rev=spool*100;boost=outputT=0}
 function carJets(){return jetCar()||hybrid()}
 function mounts(){return [cfg.mount1,cfg.mount2,cfg.mount3,cfg.mount4,cfg.mount5,cfg.mount6].slice(0,cfg.podCount)}
 function bayJet(){return jetCar()&&mounts().includes(0)}
-function gross(){return max(520,cfg.mass+(jetCar()?-190+[0,-64,-111,-44][cfg.panelMat]:massShift())+(carJets()?podMass():0)+(roadRocket()?(road?motorFuel:cfg.rcTank):0))}
+let storeKJ=0,assistKW=0,harvestKW=0,totalRecovered=0
+function recoveryMass(c){
+ return c.ers&&c.carJet!==1?round([0,22,31,42][c.ers]+c.ersPower*.19+c.ersCapacity*(c.ers===2?22:9)):0
+}
+function recoveryReady(){return cfg.ers&&carSetup()&&!boating&&!jetCar()}
+function resetEnergy(){
+ storeKJ=cfg.ersCapacity*10*cfg.ersStart
+ assistKW=harvestKW=totalRecovered=0
+}
+function recoveryControls(){
+ let available=carSetup()&&!boating&&!jetCar()
+ $('ers').parentElement.hidden=!available
+ for(let id of ['ersPower','ersRegen','ersCapacity','ersStart','ersDeploy','ersHeat'])
+ $(id).parentElement.hidden=!available||!cfg.ers||id==='ersHeat'&&cfg.ers!==3
+ $('ersGuide').hidden=!available||!cfg.ers
+ if(available&&cfg.ers)$('ersGuide').textContent='Braking stores energy. Accelerate above '+cfg.ersDeploy+'% throttle for automatic assist.'+(cfg.ers===3?' Exhaust heat also charges the battery under load.':'')+' Added mass '+recoveryMass(cfg)+' kg.'
+}
+function energyStep(dt,brake,load,traction,decel){
+ let c=cfg,m=gross(),fly=c.ers===2,capacity=c.ersCapacity*1000
+ assistKW=harvestKW=0
+ if(!c.ers||reverse||crashed)return 0
+ if(fly)storeKJ*=Math.exp(-dt*.009)
+ // Only the work done by the brakes is available to the generator.
+ let brakeKW=brake?min(c.ersRegen,m*min(decel,v/dt)*max(0,v-decel*dt*.5)*.001):0
+ let wasteKW=c.ers===3&&on&&!brake?min(c.ersHeat,max(0,outputT*rev*tau/60000)*.08):0
+ let gain=min(max(0,capacity-storeKJ),dt*(brakeKW*(fly?.82:.7)+wasteKW))
+ storeKJ+=gain;totalRecovered+=gain;harvestKW=gain/dt
+ if(!on||brake||shift||load<c.ersDeploy*.01||!storeKJ)return 0
+ let available=max(0,traction*m-driveForce),eff=fly?.9:.93
+ let force=min(available,min(c.ersPower*load,storeKJ*eff/dt)*1000/max(12,v+dt*traction))
+ assistKW=force*max(1,v+dt*traction*.5)*.001
+ storeKJ=max(0,storeKJ-dt*assistKW/eff)
+ return force
+}
+function energyDisplay(){
+ let meter=$('energyLive')
+ meter.hidden=!recoveryReady()
+ if(meter.hidden)return
+ if(crashed)assistKW=harvestKW=0
+ let fraction=road?storeKJ/(1000*cfg.ersCapacity):cfg.ersStart/100
+ $('energyLevel').style.width=100*clamp(fraction)+'%'
+ $('energyState').textContent=['','KERS','Flywheel','ERS'][cfg.ers]+' · '+round(100*fraction)+'%'
+ $('energyFlow').textContent=!road?cfg.ersPower+' kW assist limit':(assistKW>.05?'Assist '+round(assistKW)+' kW':'')+(harvestKW>.05?(assistKW>.05?' / ':'')+'Regen '+round(harvestKW)+' kW':assistKW>.05?'':'Recovered '+(totalRecovered/1000).toFixed(2)+' MJ')
+}
+
+function gross(){return max(520,cfg.mass+recoveryMass(cfg)+(jetCar()?-190+[0,-64,-111,-44][cfg.panelMat]:massShift())+(carJets()?podMass():0)+(roadRocket()?(road?motorFuel:cfg.rcTank):0))}
 const mountNames=['Engine bay','Roof · left','Roof · right','Side · left','Side · right','Rear · left','Rear · right']
 function mountPoint(id){
 let side=id%2?-1:1
 if(!id)return [0,0,0]
-if(id<=2)return [-305,[1210,1370,1210,1340,1435,1460][cfg.body]+348,side*345]
+if(id<=2)return [-305,[1210,1370,1210,1340,1435,1460,1045,1120,1010][cfg.body]+348,side*345]
 if(id<=4)return [-200,529,side*(1220+cfg.kit)]
 return [-cfg.base/2-(cfg.body===1?550:890)-586,502,side*573]
 }
@@ -726,7 +851,7 @@ if(action==='approach'||action==='earth')parkedPad=null
 moon=action!=='earth'
 moonApproach=action==='approach'
 moonPage=0;hangar=true
-if(cfg.plane<5){set('plane',7);shipPreset()}
+if((cfg.plane<5||heli())){set('plane',7);shipPreset()}
 mode(action==='approach'||action==='pad'?'fly':'garageView')
 }
 function lunarGarage(){
@@ -746,7 +871,7 @@ px=parkedPad.x;pz=parkedPad.z;goal=parkedPad.goal
 fuelLeft=min(cfg.rkFuel,parkedPad.fuel)
 }
 }
-function rocket(){return cfg.plane>=5&&!turbineBench&&!carSetup()}
+function rocket(){return cfg.plane>=5&&!heli()&&!turbineBench&&!carSetup()}
 function ship(){return ships[cfg.plane-5]}
 function podNum(){return [0,2,4,2][cfg.rkPods]}
 function shipMass(full=false){
@@ -783,7 +908,7 @@ $('advice').textContent='Drag to orbit · Scroll to zoom · Explode to inspect'
 $('customTitle').textContent='Lunar garage'
 }
 }
-function jet(){return turbineBench||jetCar()||cfg.plane>=2&&(flying||inHangar()||!garage&&!road&&hangar)}
+function jet(){return turbineBench||jetCar()||cfg.plane>=2&&!heli()&&(flying||inHangar()||!garage&&!road&&hangar)}
 function vortex(){return cfg.plane===4&&jet()&&!carJets()&&!turbineBench}
 function twin(){return cfg.plane===3||cfg.plane===4}
 function mach(){return Math.hypot(v,climb)/Math.sqrt(1.4*287.05*max(205,273.15+cfg.ambient-alt*.0065))}
@@ -889,7 +1014,7 @@ if(mixedPods()){thrust=held("brake")||crashed?0:thrust+rocketKN;if(!hybrid())rev
 peakJet=max(peakJet,thrust)
 if(!hybrid()){boost=outputT=0;cut=spin=false}
 }
-function airMass(){if(rocket())return shipMass();if(jet())return (vortex()?5610:twin()?4250:2380)+jetCount()*jetMass();return (cfg.plane?690:835)+min(260,24*liters)+massShift()*.54}
+function airMass(){if(heli())return (cfg.plane===9?1280:775)+cfg.heliLoad+min(260,liters*23)+massShift()*.5;if(rocket())return shipMass();if(jet())return (vortex()?5610:twin()?4250:2380)+jetCount()*jetMass();return (cfg.plane?690:835)+min(260,24*liters)+massShift()*.54}
 function paintEngine(start){
 for(let i=start;i<mesh.length;i++){
 let f=mesh[i]
@@ -900,7 +1025,7 @@ function fittedMotor(B,hinge,F){
 let first=mesh.length
 if(bayJet())turbineModel(true)
 else{model(false);model(true);paintEngine(first)}
-let id=[jetCar(),cfg.carRocket,rocketAt(0),cfg.rcBell,cfg.jetCore,cfg.jetNozzle,cfg.jetStages,cfg.jetBypass,cfg.layout,cfg.bore,cfg.stroke,cfg.cr,cfg.rotorCC,cfg.charger,cfg.diameter,cfg.pulley,cfg.swept,cfg.base,cfg.fin,exposed].join()
+let id=[jetCar(),cfg.carRocket,rocketAt(0),cfg.rcBell,cfg.jetCore,cfg.jetNozzle,cfg.jetStages,cfg.jetBypass,cfg.layout,cfg.bore,cfg.stroke,cfg.cr,cfg.rotorCC,cfg.charger,cfg.diameter,cfg.pulley,cfg.swept,hinge,F,cfg.base,cfg.fin,exposed].join()
 if(fitCache?.id!==id){
 let low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity]
 for(let i=first;i<mesh.length;i++)for(let p of mesh[i].slice(4))if(p)for(let j=0;j<3;j++){low[j]=min(low[j],p[j]);high[j]=max(high[j],p[j])}
@@ -934,13 +1059,14 @@ const stripZ=z=>150+1800*round((z-150)/1800),stripX=x=>1800*round((x-390)/1800)
 function runway(x,z){return abs(z-stripZ(z))<=21&&abs(x-stripX(x)-390)<=660}
 let launchBuild={}
 function flightReset(){
+hx=hz=0
 motorFuel=cfg.rcTank;motorFlow=0
 if(rocket()){rocketReset();launchBuild={...cfg}}
 sonicAt=-10;sonicReady=true
 jetForce=0
 spool=on&&!rocket()&&!roadRocket()?.26:0;reheat=thrust=peakJet=jetSpin=0;rocketKN=burnLevel=0
 alt=climb=bankAngle=attitude=prop=maxAlt=0;crashed=stall=airHold=airborne=false;flightLog=''
-if(flying){px=-210;pz=150;$('record').textContent='Runway 09';if(moon)lunarReset()}
+if(flying){px=-210;pz=heli()?112:150;$('record').textContent='Runway 09';if(moon)lunarReset()}
 }
 
 function landingLimit(){return 3.4+cfg.lmDamp*.04+cfg.lmReach*.003}
@@ -1049,8 +1175,126 @@ alt=climb=v=attitude=0;chute=false
 }
 if(!crashed&&alt<100)resolveHits(dt)
 }
+function heli(){return cfg.plane===8||cfg.plane===9}
+function rotorcraft(){return heli()&&(flying||inHangar())}
+function bladesN(){return cfg.plane===9?4:2}
+function rotorR(){return (cfg.plane===9?5.15:4.48)*cfg.rotorSize/100}
+function rotorRPM(){return min(1.04,rev/(limit*.77))*1830/rotorR()}
+let hx=0,hz=0
+function rotorStep(dt,tor){
+ let m=airMass(),up=held('gas'),down=held('brake'),turn=+!!held('right')-!!held('left'),pitchCmd=+!!held('liftUp')-!!held('liftDown')
+ let heavy=cfg.plane===9,k=cfg.cyclicRate*.01,ground=alt<=0,old=v
+ if(on)rev+=(limit*.77-rev)*(1-Math.exp(-dt*2.2))
+ prop=(prop+rotorRPM()*dt*tau/60)%tau
+ let disk=Math.PI*rotorR()**2,rho=1.225*density(),power=max(0,tor*rev*tau/60*.69)
+ let cap=min((power*Math.sqrt(2*rho*disk))**(2/3),disk*rho*(heavy?226:207)*min(1,rev/(limit*.77))**2)
+ let target=down?-min(6,1+alt*.62):up?(heavy?7:10)*clamp((1450-alt)*.05):0
+ let lift=ground&&(!up||down)?0:min(cap,max(0,m*(9.81+clamp((target-climb)*2,-5,6)))/max(.7,cos(bankAngle)*cos(attitude)))
+ let vertical=lift/m*cos(bankAngle)*cos(attitude)
+ climb=max(-42,climb+(vertical-9.81)*dt)
+ alt+=climb*dt
+ if(alt<=0){
+  if(airborne&&(climb< -4.6||v>8||abs(bankAngle)>.33))strike(max(10,v,-climb*3),0,1,'Hard landing',true)
+  else if(airborne)msg('Skids down')
+  airborne=false;climb=alt=hx=hz=v=0
+  if(crashed)return
+ }else airborne=true
+ stall=on&&airborne&&vertical<9.6&&!down&&climb< -1
+ maxAlt=max(maxAlt,alt)
+ let C=cos(heading),S=sin(heading),forward=hx*C+hz*S,right=hz*C-hx*S
+ let input=clamp(alt*.6)*k
+ yawRate+=((airborne&&on?turn*(heavy?.8:1.08)*k/(1+v*.034):0)-yawRate)*dt*4
+ heading+=yawRate*dt;camHeading+=(heading-camHeading)*dt*5
+ let desired=pitchCmd?(pitchCmd>0?-.43:.28)*input:clamp(forward*.085,-.35,.35)
+ attitude+=(desired-attitude)*dt*3.6
+ bankAngle+=(clamp((-right*1.5+yawRate*forward)*.095,-.48,.48)*clamp(alt*.7)-bankAngle)*dt*4
+ if(airborne){
+ let a=-sin(attitude)*lift/m,b=sin(bankAngle)*lift/m,drag=.00155*v+.018
+ hx+=(a*C-b*S-hx*drag)*dt;hz+=(a*S+b*C-hz*drag)*dt
+ px+=hx*dt;pz+=hz*dt;v=Math.hypot(hx,hz);pos+=v*dt
+ }
+ driveForce=lift;acceleration=(v-old)/dt
+ resolveHits(dt)
+}
+function helicopter(){
+ tilt(0)
+ let A=paints[cfg.bodyColor],D=0x1a2530,G=0x345366,M=0xe3edf3,Y=0xffbd32,U=cfg.plane===9,R=rotorR()*1000,T=-R-750,B=U?840:695
+ let start=mesh.length
+ // Shaped cabin with a wraparound windscreen, door pillars and a belly stripe.
+ let stations=[[-1830,1420,198,246],[-1270,1270,B*.76,628],[-980,1220,B*.95,745],[-870,1220,B,760],[50,1220,B,760],[112,1220,B,760],[950,1180,B*.95,717],[1010,1170,B*.94,704],[1510,1100,B*.78,575],[1810,1010,B*.5,409],[1960,940,190,235],[2005,920,4,31]]
+ function ring([x,y,r,h],j){let a=j*tau/24;return [x,y+h*cos(a),r*sin(a)]}
+ for(let i=1;i<stations.length;i++)for(let j=0;j<24;j++){
+ let u=stations[i-1],w=stations[i],t=min(j,23-j)
+ let glass=(i===4&&U||i===6||i>=8)&&(t>=2&&t<=6||i>=8&&t<2)
+ let c=glass?(t<=2?0x65889c:G):t>=10?D:t===8?M:t===7?D:A
+ face(c,ring(u,j),ring(u,j+1),ring(w,j+1),ring(w,j))
+ }
+ cyl(0,2006,920,0,32,14,steel)
+ block(1470,897,0,970,39,30,D)
+ cyl(0,1795,731,0,99,81,0x1ffffcc)
+ for(let side of [-1,1]){
+ block(257,1040,side*B,172,31,32,steel)
+ if(!U)for(let j=0;j<7;j++)block(-750+j*98,1410,side*B*.976,52,281,52,D)
+ }
+ loft([[-1470,1570,0,130,125],[-935,1860,0,456,330],[276,1890,0,459,306],[620,1820,0,240,175],[684,1770,0,8,8]],A)
+ for(let s of [-1,1]){
+ cyl(0,-1075,1940,260*s,119,480,steel,14);cyl(0,-1320,1940,260*s,97,16,black,14)
+ for(let i=0;i<8;i++)block(-647+67*i,1964,449*s,40,166,32,D)
+ }
+ shiftPart(start,0,0,0)
+ start=mesh.length
+ loft([[T,1710,0,92,101],[T+690,1680,0,118,136],[-1650,1410,0,252,312],[-960,1280,0,414,460]],A)
+ for(let j=0;j<3;j++)cyl(0,T+314+j*153,1690,0,142,72,j===1?M:D,14)
+ for(let s of [-1,1]){
+ let z=s*56
+ face(A,[T-180,1140,z],[T-370,2590,z],[T-48,2590,z],[T+562,1360,z])
+ block(T+950,1530,530*s,445,62,1060,A);block(T+945,1540,1050*s,450,107,45,D)
+ }
+ block(T-200,2586,0,351,64,122,Y)
+ cyl(2,T,1720,0,123,540,steel)
+ for(let j=0;j<3;j++){
+ let a=prop*5+j*tau/3,n=mesh.length
+ block(0,325,0,94,572,42,D);block(0,580,0,98,74,48,Y)
+ transform(n,(x,y,z)=>[T+x*cos(a)-y*sin(a),1720+y*cos(a)+x*sin(a),303+z])
+ }
+ shiftPart(start,-1250,200,0)
+ for(let s of [-1,1]){
+ start=mesh.length
+ let z=(B+215)*s
+ cyl(0,-36,53,z,53,3110,D,12)
+ loft([[1500,53,z,53],[1700,95,z,53],[1860,214,z,42]],D,10)
+ for(let x of [-845,810]){tube(x,57,z,770,s*414,48,steel);cyl(0,x,71,z,72,160,D,10)}
+ block(290,362,s*(B+125),1210,45,162,D)
+ block(25,1916,s*565,92,60,84,s<0?0x1ff3525:0x124ff62)
+ shiftPart(start,0,-525,s*690)
+ }
+ start=mesh.length
+ cyl(1,0,2360,0,82,555,steel);cyl(1,0,2230,0,229,160,D)
+ cyl(1,0,2400,0,174,60,steel)
+ for(let s of [-1,1])tube(0,2400,150*s,2580,315*s,21,bright)
+ shiftPart(start,0,500,0)
+ start=mesh.length
+ cyl(1,0,2600,0,211,144,slate);cyl(1,0,2690,0,144,62,A)
+ for(let j=0;j<bladesN();j++){
+ let a=prop+j*tau/bladesN(),n=mesh.length
+ cyl(0,260,2598,0,63,377,steel,8)
+ block((R+352)/2,2600,0,R-352,43,U?263:224,D)
+ block(R-123,2600,0,243,48,U?267:228,Y)
+ block(R-348,2600,0,73,49,U?267:228,M)
+ transform(n,(x,y,z)=>[x*cos(a)-z*sin(a),y,x*sin(a)+z*cos(a)])
+ }
+ shiftPart(start,0,1170,0)
+ if(spread){
+ start=mesh.length;model(false);model(true);paintEngine(start)
+ transform(start,(x,y,z)=>[-870+x,1550+y,z+spread*2410])
+ }
+ if(flying)transform(0,(x,y,z)=>{let d=y-1220,u=d*cos(bankAngle)-z*sin(bankAngle)
+ return [x*cos(attitude)-u*sin(attitude),1220+u*cos(attitude)+x*sin(attitude),d*sin(bankAngle)+z*cos(bankAngle)]})
+}
+
 function airStep(dt,tor,load){
 if(crashed){wreckStep(dt);return}
+if(heli())return rotorStep(dt,tor)
 let sport=cfg.plane===1,m=airMass(),area=jet()?(vortex()?25:twin()?29:18.6):sport?12.6:17.4,rho=1.225*density(),ground=alt<.025
 let pitchCmd=(held('liftUp')?1:0)-(held('liftDown')?1:0),turn=(held('right')?1:0)-(held('left')?1:0)
 let brake=held('brake'),run=runway(px,pz)
@@ -1340,6 +1584,7 @@ let lean=flying?attitude:0,b=moon&&flying?bankAngle:0
 transform(0,(x,y,z)=>{let h=x*cos(lean)+y*sin(lean);return [x*sin(lean)-y*cos(lean),h*cos(b)-z*sin(b),z*cos(b)+h*sin(b)]})
 }
 function airframe(){
+if(heli())return helicopter()
 if(rocket())return rocketFrame()
 if(jet())return jetFrame()
 tilt(0)
@@ -1514,6 +1759,7 @@ $('rocketPanel').hidden=!rocket()
 $('launch').hidden=flying
 lunarSetup(moonPage)
 let car=jetCar(),engine=activePanel==='engine'
+$('placement').parentElement.hidden=car||boating||flying||hangar||turbineBench
 $('builder').classList.toggle('jet',jet()&&!car)
 $('builder').classList.toggle('jetCar',car)
 $('jetPanel').hidden=rocket()||!jet()||car&&!engine
@@ -1530,6 +1776,12 @@ $('engineTab').textContent=car?roadRocket()?'Rocket':'Turbine':'Engine'
 $('customTitle').textContent=lunarBay()?'Lunar garage':rocket()?'Rocket setup':jet()&&(!car||engine)?'Jet setup':proMode?'Advanced':'Customize'
 mountUI()
 $('marine').hidden=!boating||activePanel!=='car'
+let motorField=$('seaMotor').parentElement
+let destination=boating&&activePanel==='car'?'marine':proMode?'pro_engine':'engine'
+if(motorField.parentElement!==$(destination))$(destination).prepend?.(motorField)
+for(let id of ['rotorSize','heliLoad','cyclicRate'])$(id).parentElement.hidden=!rotorcraft()
+for(let id of ['body','kit','wing','stripe','rim','rimSize','rimColor'])$(id).parentElement.hidden=rotorcraft()
+$('coachTab').textContent=rotorcraft()?'Airframe':'Body'
 for(let id of ['wheels','coach','chassis'])$(id+'Tab').hidden=boating
 if(boating){
  $('carPower').hidden=true;$('carTab').textContent='Boat'
@@ -1565,6 +1817,8 @@ $('timingTrim').parentElement.hidden=cfg.fuel===3
 $('upAt').parentElement.hidden=manual()
 for(let key of ['gate','pressureDrop','response'])$(key).parentElement.hidden=!cfg.charger
 $('motorHint').textContent=r?'The shaft turns three times per rotor revolution. Each rotor fires once per shaft revolution. On the stand, select Separate rotors and Slow motion to follow the apex seals.':a?radial()?'Air-cooled radial with a shared crankpin and alternating firing order. Shorten the gearing for low-speed driving.':'A low-revving, horizontally opposed six adapted for wheel drive.':''
+if(wMotor())$('motorHint').textContent='Four staggered banks · '+(n/4)+' cylinders per bank · one crankshaft'
+if(boxer())$('motorHint').textContent='Horizontally opposed cylinders · each piston pair moves inward and outward together.'
 $('boostHint').textContent=cfg.charger?'The low-gear limit applies to first and second in Free roam. The chart shows unrestricted full-load output.':'Choose a compressor under Basic to unlock boost controls.'
 $('unitLabel').textContent=r?'Rotor speed':'Piston speed'
 $('flowLabel').textContent=r?'Flow per rotor injector':'Flow per injector'
@@ -1582,7 +1836,7 @@ let el=document.createElement('section');el.id=id;$('rack').append(el)
 page('engine')
 group('marine',[
  ['seaHull','Vessel',0,hullsMarine.map(b=>b.name+' · '+b.type)],
- ['seaMotor','Marine engine',0,['Custom build','Coastal I4 · 1.8 L','Mariner V6 · 4.1 L','Offshore V8 · Blown','Turbo diesel · I6']],
+
  ['seaDrive','Propulsion',0,['Outboard','Inboard · stern drive','Waterjet pump']],
  ['seaThrust','Twin rocket thrust',36,[10,85,1],' kN'],
  ['seaTank','Rocket fuel',200,[60,500,10],' kg'],
@@ -1598,6 +1852,12 @@ group('marine',[
 $('boats').onclick=()=>{if(boating){showStats(false);page('car');showPage()}else mode('boats')}
 
 function changed(id){
+if(id==='placement'&&!road&&!hangar&&!moon&&!turbineBench){
+ if(!garage){mode('garageView');page('engine');showPage()}
+ setExploded(false,true);transition();cameraReset()
+ if(!hood)toggleHood()
+ yaw=backBay()?-.94:.94;pitch=.54
+}
 if(id.startsWith('sea')){
  if(id==='seaMotor')marineMotor(cfg.seaMotor)
  if(boating){
@@ -1606,7 +1866,7 @@ if(id.startsWith('sea')){
  boatSetup()
  }
  return}
-if(boating&&['layout','bore','stroke','charger','fuel','red','cr'].includes(id))set('seaMotor',0)
+if(['layout','bore','stroke','charger','fuel','red','cr'].includes(id))set('seaMotor',0)
 if(id.startsWith('lm')){rocketInfo();return}
 if(id.startsWith('rc')){
 if(id==='rcTank')motorFuel=road?min(motorFuel,cfg.rcTank):cfg.rcTank
@@ -1654,8 +1914,10 @@ if(['shade','gloss','paint','lighting','finish'].includes(id))return
 build(id==='layout'||id==='fuel')
 }
 function group(parent,items){for(let a of items)field(parent,...a)}
+field('engine','seaMotor','Boat engine',0,['Custom build','Coastal I4 · 1.8 L','Mariner V6 · 4.1 L','Offshore V8 · Blown','Turbo diesel · I6'])
 group('engine',[
 ['layout','Architecture',6,designs.map(d=>d[0])],
+['placement','Engine placement',0,['Front engine','Mid engine · behind seats','Rear engine · rear axle']],
 ['blockMat','Engine block material',0,blocks],['rotorCC','Displacement per rotor',654,[350,1100,1],' cc'],['bore','Bore',103,[65,115,1],' mm'],['stroke','Stroke',92,[55,115,1],' mm'],
 ['cr','Compression ratio',10.5,[7,20,.1],' : 1'],['red','Rev limiter',6800,[2400,11000,100],' rpm'],
 ['cam','Cam duration',248,[200,320,2],'°'],['lift','Valve lift',11,[6,17,.5],' mm'],
@@ -1673,11 +1935,21 @@ group('combustion',[
 ['lambda','Target lambda',.88,[.65,1.6,.01]],['flow','<span id=flowLabel>Flow per injector</span>',660,[150,2500,10],' cc/min'],
 ['pressure','Rail pressure multiplier',1,[.6,2,.05],'×']])
 group('car',[
+ ['ers','Power recovery',0,['Off','Battery KERS','Flywheel KERS','ERS · Braking + exhaust heat']],
+ ['ersPower','Assist power',100,[20,350,5],' kW'],
+ ['ersRegen','Regenerative braking',110,[10,300,5],' kW'],
+ ['ersCapacity','Energy capacity',2,[.5,6,.1],' MJ'],
+ ['ersStart','Starting charge',60,[0,100,5],'%'],
+ ['ersDeploy','Assist throttle threshold',65,[10,95,5],'%'],
+ ['ersHeat','Exhaust recovery limit',35,[5,90,5],' kW']
+])
+let recoveryHelp=document.createElement('p');recoveryHelp.id='ersGuide';$('car').append(recoveryHelp)
+group('car',[
 ['box','Transmission',0,['6-speed automatic','5-speed manual','6-speed manual · close ratio','8-speed automatic']],
 ['final','Final drive',3.73,[2.5,5,.01],' : 1'],['driveType','Driven wheels',1,['Front-wheel drive','Rear-wheel drive','All-wheel drive']],
 ['shiftMs','Shift duration',160,[45,600,5],' ms'],['mass','Base vehicle mass',1450,[750,2500,25],' kg'],
 ['drag','Drag coefficient',.32,[.2,.6,.01]],['area','Frontal area',2.18,[1.4,3.2,.02],' m²'],
-['aero','Downforce at 200 km/h',60,[0,750,5],' kg'],['balance','Front weight',52,[35,68,1],'%'],
+['aero','Downforce at 200 km/h',60,[0,750,5],' kg'],['balance','Base front weight',52,[35,68,1],'%'],
 ['cg','Center of gravity height',480,[250,800,10],' mm'],['base','Wheelbase',2680,[1900,3500,10],' mm']])
 group('wheels',[
 ['tire','Compound',1,tires],['width','Tire width',255,[155,385,5],' mm'],
@@ -1702,8 +1974,12 @@ const examples=[
 {layout:13,charger:0,ratioScale:.67,body:2,fly:.41,bodyColor:5},
 {layout:14,charger:0,ratioScale:.64,body:0,fly:.48,bodyColor:7},
 {layout:15,charger:6,turbo:.62,pulley:3.3,ratioScale:.57,fly:.54,body:5,bodyColor:8},
-{layout:16,charger:0,ratioScale:.65,body:4,fly:.39,bodyColor:3}]
+{layout:16,charger:0,ratioScale:.65,body:4,fly:.39,bodyColor:3},
+{placement:1,layout:19,charger:2,turbo:1.55,diameter:70,flow:1800,fuel:4,ron:112,body:6,bodyColor:1,driveType:2,tire:4,width:345,psi:21,box:3,ers:3,ersPower:180,ersCapacity:3,wing:1,kit:55},
+{layout:20,charger:0,body:7,bodyColor:0,driveType:1,flow:1100,tire:2,box:3,width:315,rim:2,wing:0,final:3.25},
+{placement:2,layout:22,charger:1,turbo:.9,diameter:62,cr:9.5,body:8,bodyColor:2,driveType:2,flow:1200,ron:105,fuel:2,tire:3,width:305,ers:2,wing:2,kit:60}]
 function applyBuild(obj){
+clearFinder()
 turbineBench=false
 setExploded(false,true)
 for(let id in fields)set(id,fields[id].val)
@@ -1713,7 +1989,7 @@ if(obj.podType1==null)setAllPods(!!cfg.carRocket)
 correctMounts();rememberPositions();if(activePanel==='mounts'&&!carJets()){page('engine');showPage()}
 build(true)
 }
-$('loadPreset').onclick=()=>{applyBuild(examples[$('examples').selectedIndex]);if(boating){mode('boats')}else if(cfg.layout>=10){proMode=false;mode('bench')}else if(!garage&&!road)cameraReset()}
+$('loadPreset').onclick=()=>{applyBuild(examples[$('examples').selectedIndex]);if(boating){mode('boats')}else if(cfg.layout>=17){hangar=false;proMode=false;mode('garageView')}else if(cfg.layout>=10){proMode=false;mode('bench')}else if(!garage&&!road)cameraReset()}
 
 function slotBuild(name){let data=JSON.parse(localStorage.getItem('redline4.'+name));return data&&typeof data==='object'?data:null}
 function isAircraft(data){return data.vehicleKind?data.vehicleKind==='plane':data.plane>=2&&!data.carJet}
@@ -1761,17 +2037,29 @@ return [max(0,liters*(rotary()?166:aircraft()?82:d?91:106)*breathing*charge*(1-.
 }
 function torqueAt(r,b=boostAt(r)){return performanceAt(r,b)[0]}
 function hp(t,r){return t*r/7121}
+function gearSet(c){let ratios=[[3.8,2.25,1.54,1.16,.91,.72],[3.4,2.1,1.4,1,.79],[3.1,2.25,1.7,1.34,1.09,.91],[4.7,3.14,2.11,1.67,1.29,1,.84,.67]][c.box]
+return ratios.map((ratio,i)=>ratio*c.ratioScale*pow(ratio/ratios[0],c.spread*.01-1))}
 function build(sound=false){
-let c=cfg,d=designs[c.layout];n=d[1];rows=c.layout<3||rotary()||radial()?1:2;liters=displacement()
+let c=cfg,d=designs[c.layout];n=d[1];rows=bankCount();liters=displacement()
 limit=min(c.red,rotary()?11000:round(780000/c.stroke),c.fuel===3?5100:aircraft()?4200:11000);idle=(rotary()?1050:aircraft()?650:c.fuel===3?730:850)+c.idleTrim
 updateFields();knock=0;let maxDuty=0
-ratios=[[3.8,2.25,1.54,1.16,.91,.72],[3.4,2.1,1.4,1,.79],[3.1,2.25,1.7,1.34,1.09,.91],[4.7,3.14,2.11,1.67,1.29,1,.84,.67]][c.box]
-ratios=ratios.map((ratio,i)=>ratio*c.ratioScale*pow(ratio/ratios[0],c.spread*.01-1))
+ratios=gearSet(c)
+
 peakP=peakT=0;for(let r=idle;r<=limit;r+=20){let [t,k,u]=performanceAt(r,boostAt(r));knock=max(knock,k);maxDuty=max(maxDuty,u);peakT=max(peakT,t);peakP=max(peakP,hp(t,r))}
 $('name').textContent=liters.toFixed(2)+' L '+d[0];$('spec').textContent=chargers[c.charger]+' / '+(c.fuel===3?'Diesel':c.ron+' RON')
+if(garage&&!hangar)hoodLabel()
+if(carSetup()&&!jetCar()&&!boating){
+ $('spec').textContent+=' · '+['Front','Mid','Rear'][c.placement]+' engine'
+ $('balanceOut').textContent=round(staticFront(c)*100)+'% front'
+}
 $('peak').textContent=round(peakP)+' hp peak';$('peakT').textContent=round(peakT)+' Nm peak'
 $('summary').textContent=round(gross())+' kg · '+(massShift()>-.1?'':round(massShift())+' kg materials · ')+round(peakP*1000/gross())+' hp/tonne · '+['FWD','RWD','AWD'][c.driveType]+' · '+c.width+' mm '+$('tire').selectedOptions[0].text.toLowerCase()
 $('advice').textContent=[maxDuty>1?"Injector limit "+round(maxDuty*100)+"%":"",knock>.005?(c.fuel===3?'Low compression':'Knock protection')+' −'+round(knock*100)+'% torque':'',limit<c.red?'Safety limit '+limit+' rpm':''].filter(Boolean).join(' · ')
+if(rotorcraft()){
+ $('name').textContent=cfg.plane===9?'Utility H4':'Scout H2'
+ $('spec').textContent=bladesN()+' BLADES / '+(rotorR()*2).toFixed(1)+' M ROTOR'
+ $('summary').textContent=round(airMass())+' kg · '+round(1830/rotorR())+' rotor rpm · '+liters.toFixed(2)+' L '+d[0]
+}
 if(boating){rev=on?clamp(rev,idle,limit):0}else if(road||sound||!on)resetRun();else{rev=clamp(rev,idle,limit);if(!c.charger)boost=0;}if(sound&&ac&&source)voice();controls()
 }
 function jetInfo(){
@@ -1781,7 +2069,7 @@ if(!hybrid()){
 limit=100;idle=0
 $('name').textContent=mixedPods()?'Jet + rocket car':jetCar()?'Rocket car':'Rocket motor'
 $('peak').textContent=force+' peak';$('peakT').textContent=burn
-$('advice').textContent='W to fire · S cuts thrust and brakes · R refills'
+$('advice').textContent=keyHint('W to fire · S cuts thrust and brakes · R refills')
 }else $('name').textContent=liters.toFixed(2)+' L '+designs[cfg.layout][0]+(mixedPods()?' + jets + rockets':' + rockets')
 $('spec').textContent=(mixedPods()?rocketSlots()+' × ROCKET + '+(cfg.podCount-rocketSlots())+' × JET':jetCount()+' × ROCKET')+' / '+force
 $('summary').textContent=round(gross())+' kg · '+(hybrid()?round(peakP)+' hp + ':'')+force+' · '+burn
@@ -1798,7 +2086,7 @@ $('spec').textContent=(jetCount()+' × ')+(rated()/jetCount()).toFixed(1)+' kN /
 $('peak').textContent=rated().toFixed(1)+' kN dry'
 $('peakT').textContent=jetMax().toFixed(1)+' kN max'
 $('summary').textContent=round(jetBaseMass())+' kg · '+(jetMax()*1000/(jetBaseMass()*9.81)).toFixed(2)+' thrust / weight'
-$('advice').textContent=xCore()?'X1 · Hold W on a straight at 100% throttle for Mach 1.':vortex()?'X1 · 3.5× core thrust. Hold W at full throttle for Mach 1.':cfg.jetBurn?'Full throttle engages afterburner above 87% spool':'Dry thrust only'
+$('advice').textContent=keyHint(xCore()?'X1 · Hold W on a straight at 100% throttle for Mach 1.':vortex()?'X1 · 3.5× core thrust. Hold W at full throttle for Mach 1.':cfg.jetBurn?'Full throttle engages afterburner above 87% spool':'Dry thrust only')
 }else{
 $('spec').textContent=cfg.podCount+' × '+(xCore()?'X1 SUPERSONIC':cfg.jetCore?'TURBOFAN':'TURBOJET')+' / '+jetMax().toFixed(1)+' kN MAX'
 $('summary').textContent=round(gross())+' kg · '+round(peakP)+' hp engine + '+jetMax().toFixed(1)+' kN jets'
@@ -1811,7 +2099,229 @@ $('jetBypassOut').textContent=bypass().toFixed(1)+':1'
 $('jetDesign').textContent=pressureRatio().toFixed(1)+':1 pressure ratio · '+round(jetMass())+' kg per engine'
 $('jetMatch').textContent=round(nozzleMatch()*100)+'% nozzle match · '+(xCore()?'X1 core · 4.5× rated thrust. Use full throttle and a balanced setup.':cfg.jetCore?'More bypass improves low-speed thrust and fuel economy.':'Raise bypass above zero to switch to a turbofan.')
 }
-function resetRun(){if(jet())jetInfo();if(crashed){on=true;$('status').textContent='ENGINE ON';$('status').style.color='';$('ignition').textContent='Stop'}clearStats();resetWorld();flightReset();hold=false;$("lock").classList.remove("on");tireTemp=cfg.ambient+cfg.warmers;acceleration=0;v=pos=lateral=drift=gear=shift=throttle=elapsed=record=boost=0;off=cut=spin=false;rev=on?idle:0;heat=72;until=0;keys={};pressed={};$('record').textContent=rocket()?'Spaceflight · 100 km':flying?'Runway 09 · 1,320 m':jet()?'Static thrust test':'0–100 km/h   —';if(boating)seaReset()}
+const quarter=402.336,dragStart=-210,dragLane=147
+let dragRace=null
+// Start from garage field defaults, sharing only the track conditions with the player.
+function rivalBuild(tier,body,bodyColor){
+ const pick=a=>a[Math.floor(Math.random()*a.length)]
+ let c=Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.val]))
+ let layout=pick([[1,2,3,4,5,10],[2,4,5,6,7,8,11,17,22],[6,7,8,9,12,18,19,20,23,24]][tier])
+ let [,count,bore,stroke,cr,red]=designs[layout]
+ let charger=pick([[0,0,1,6],[1,2,3,4,5,6,7],[2,3,4,5,7]][tier])
+ let tire=cfg.weather?[0,5,6,7][cfg.weather]:pick([[0,1],[1,2,4],[3,4]][tier])
+ let fuel=pick([[0,1],[1,2,4],[2,4]][tier])
+ let width=pick([[195,215,235],[245,265,285],[305,325,345]][tier])
+ let box=pick([[0,1],[0,2,3],[2,3]][tier])
+ let mass=[1390,1190,1250,1500,1590,1730,1330,1420,1270][body]+pick([-50,0,50])+25*(count-4)
+ Object.assign(c,{layout,bore,stroke,cr:charger?pick([9,9.5,10]):cr,red,body,bodyColor,charger,tire,width,fuel,box,mass,
+  weather:cfg.weather,ambient:cfg.ambient,altitude:cfg.altitude,carJet:0,carRocket:0,
+  turbo:pick([[.25,.35,.45],[.6,.8,1],[1.25,1.5,1.75]][tier]),diameter:pick([45,52,60,66]),
+  pulley:pick([1.85,2.25,2.65]),swept:pick([2.7,3.5,4.2]),ron:[91,98,105,52,112][fuel],
+  flow:[760,1200,1800][tier],injectors:layout>=10?2:1,port:tier,blockMat:pick([0,1,3]),
+  driveType:pick([[0,1],[1,2],[2,2,2,1]][tier]),shiftMs:pick([[225,280,320],[115,155,180],[55,75,95]][tier]),
+  final:pick([3.25,3.55,3.73,4.1]),clutch:pick([1600,2000,2400])+tier*500,
+  radius:pick([320,330,345]),psi:[34,32,29,27,20,33,26,29][tire]+pick([-1,0,1]),
+  tc:tier?2:1,warmers:tier*25,base:[2690,2490,2450,2810,2850,3050,2660,2740,2780][body],
+  panelMat:pick([[0,1],[0,1,3],[1,2]][tier]),stripe:pick([0,1,2]),kit:pick([10,40,65,90]),
+  wing:pick([0,1,2]),rim:pick([0,1,2,3]),rimColor:pick([0,1,2,3,4]),rimSize:pick([17,18,19,20]),
+  height:pick([95,110,125,140]),outlet:pick([0,1,2,3]),tipFinish:pick([0,1,2,3]),tipDia:pick([78,95,110]),
+  silencer:pick([0,1,2]),pipeSize:pick([65,78,90]),tint:pick([0,1,2,3]),splitter:pick([0,35,85])})
+ return c
+}
+function rivalGrid(){
+ let bodies=[0,1,2,3,4,5,6,7,8],colors=[0,1,2,3,4,5,7,8,9].filter(i=>i!==cfg.bodyColor)
+ const draw=pool=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]
+ return [['Nova','Sport',143,.23,1],['Blaze','Pro',151,.11,2],['Piper','Rookie',155,.47,0]].map(([name,level,lane,reaction,tier])=>{
+  let c=rivalBuild(tier,draw(bodies),draw(colors))
+  return dragOpponent(name,level,lane,reaction,c)
+ })
+}
+// Evaluate the garage engine and traction functions in isolation. The sampled
+// run drives both the visible opponent and its interpolated finish time.
+function dragOpponent(name,level,lane,reaction,c){
+ let restore=[cfg,n,liters,limit,v,acceleration,spin,mu,frontShare,tireTemp]
+ try{
+ cfg=c;n=designs[c.layout][1];liters=displacement();limit=min(c.red,round(780000/c.stroke))
+ let mass=gross(),gears=gearSet(c),hpPeak=0,gearIndex=0,delay=0,rpm=850,b=0
+ for(let r=850;r<=limit;r+=40)hpPeak=max(hpPeak,hp(torqueAt(r),r))
+ let rt=reaction+Math.random()*.085,dt=.01,s=0,t=0,samples=[0]
+ v=acceleration=0;spin=false;tireTemp=c.ambient+c.warmers
+ let drag=.5*1.225*density()*(c.drag*c.area+c.aero*.0011+c.wing*.025+c.kit*.0006+[0,.035,.08,.012,.065,.145,-.034,-.018,-.046][c.body])/mass
+ while(s<quarter&&t<60){
+  if(delay<=0&&rpm>=limit*c.upAt*.01&&gearIndex<gears.length-1){gearIndex++;delay=c.shiftMs/1000}
+  let load=delay<=0?1:0,ratio=gears[gearIndex]*c.final,wheelRPM=v*60000*ratio/(tau*c.radius)
+  b+=(boostAt(rpm)*load-b)*(1-Math.exp(-dt*(hasTurbo()?4:18)))
+  let [,traction]=roadForces(c,dt,load,false)
+  let force=load*torqueAt(rpm,b)*ratio*[.9,.9,.82][c.driveType]*1000/(mass*c.radius)
+  force=min(force,traction*(c.tc===2?.985:1.09))
+  spin=force>traction+.15
+  let aim=max(850+load*c.clutch,wheelRPM+(spin?limit*.19:0))
+  rpm+=(min(limit,aim)-rpm)*(1-Math.exp(-dt*15))
+  delay-=dt
+  let a=min(force,traction*(spin?.89:1))-drag*v*v-.14*Math.sqrt(32/c.psi)
+  if(wheelRPM>limit)a=min(a,-.7)
+  acceleration+=(a-acceleration)*(1-Math.exp(-dt*10))
+  let next=max(0,v+a*dt),step=(next+v)*.5*dt
+  if(s+step>=quarter){
+   let fraction=(quarter-s)/step
+   v+=(next-v)*fraction;t+=dt*fraction;samples.push(quarter);break
+  }
+  s+=step;v=next;t+=dt;samples.push(s)
+ }
+ let speed=v,color='#'+[16,8,0].map(shift=>round(75+.7*((paints[c.bodyColor]>>shift)&255)).toString(16).padStart(2,'0')).join('')
+ return {name,level,lane,color,rt,total:rt+t,speed,build:c,power:round(hpPeak),mass:round(mass),liters,metres(time){
+  if(time<=rt)return 0
+  if(time>=rt+t){let u=min(time-(rt+t),speed/7);return quarter+speed*u-3.5*u*u}
+  let i=(time-rt)/dt,j=Math.floor(i)
+  return samples[j]+(samples[j+1]-samples[j])*clamp((time-rt-j*dt)/min(dt,t-j*dt))
+ }}
+ }finally{[cfg,n,liters,limit,v,acceleration,spin,mu,frontShare,tireTemp]=restore}
+}
+function rivalSlip(p){
+ let c=p.build
+ let label=id=>$(id).options?.[c[id]]?.text||''
+ let induction=chargers[c.charger]+(c.charger?' · '+c.turbo.toFixed(2)+' bar':'')
+ return '<details><summary><b style="color:'+p.color+'">'+p.name+'</b> · '+label('body')+' <strong>'+p.power+' hp · '+['FWD','RWD','AWD'][c.driveType]+'</strong></summary><div>'+
+ [p.liters.toFixed(2)+' L '+designs[c.layout][0]+' · '+induction,fuels[c.fuel]+' · '+c.ron+' RON · '+label('blockMat'),
+ label('box')+' · '+c.final.toFixed(2)+' final drive',tires[c.tire]+' · '+c.width+' mm · '+c.psi+' psi',
+ label('panelMat')+' · '+p.mass+' kg · '+label('bodyColor'),c.rimSize+'″ '+label('rim')+' · '+label('wing')+' spoiler · '+label('outlet')+' exhaust'].join('<br>')+'</div></details>'
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function stageDrag(){
+ on=true;px=dragStart;pz=dragLane
+ dragRace={time:-3.5,rt:null,early:false,done:false,cars:rivalGrid()}
+
+
+
+
+ $('raceSlip').close?.()
+ $('stage').classList.toggle('racing',true)
+ $('dragStrip').textContent='Exit strip'
+ dragInstructions()
+}
+function dragInstructions(){
+ $('tip').textContent=keyHint('Launch on green · W throttle · S brake · '+(manual()?'Q / E shift · ':'')+'C camera · R restart · Lane assist on')
+ $('walk').disabled=true
+}
+function exitDrag(){
+ if(!dragRace)return
+ dragRace=null
+ $('stage').classList.remove('racing')
+ $('dragStrip').textContent='Drag Strip'
+ $('raceSlip').close?.()
+ $('walk').disabled=false
+}
+function leaveStrip(){exitDrag();mode('drive')}
+$('dragStrip').onclick=()=>{
+ if(dragRace)return leaveStrip()
+ if(!road||flying||boating||walker)return
+ $('dragStrip').blur();on=true;dragRace={};setCamera(1);controls();resetRun()
+}
+$('dragAgain').onclick=()=>{resetRun()}
+$('dragExit').onclick=leaveStrip
+$('raceSlip').oncancel=e=>{e.preventDefault();leaveStrip()}
+function stripTone(green){
+ if(!ac||muted||document.hidden||!master)return
+ let osc=ac.createOscillator(),vol=ac.createGain(),t=ac.currentTime
+ osc.frequency.value=green?960:525
+ vol.gain.setValueAtTime(.17,t);vol.gain.exponentialRampToValueAtTime(.001,t+(green?.48:.16))
+ osc.connect(vol).connect(master);osc.start(t);osc.stop(t+.5)
+}
+function dragStep(dt){
+ let r=dragRace
+ if(r.done)return
+ let prev=r.time,start=px-dragStart,oldSpeed=v
+ r.time+=dt
+ for(let cue of [-3,-2,-1,0])if(prev<cue&&r.time>=cue)stripTone(cue===0)
+ if(!held('gas'))r.early=false
+ else if(prev<0)r.early=true
+ // Staging interlock covers both wheel torque and direct jet/rocket thrust.
+ if(r.rt===null){
+  if(prev<0||!held('gas')||held('brake')||r.early||!on){
+   clock+=dt;phase=(phase+rev/60*dt)%6
+   if(r.time>=60)finishDrag(true)
+   return
+  }
+  r.rt=prev
+ }
+ physics(dt)
+ let distance=px-dragStart
+ if(distance>=quarter){
+  let fraction=clamp((quarter-start)/(distance-start))
+  r.time=prev+dt*fraction;px=dragStart+quarter;v=oldSpeed+(v-oldSpeed)*fraction
+  finishDrag(false)
+ }else if(r.time>=60||crashed)finishDrag(true)
+}
+function finishDrag(dnf){
+ let r=dragRace;r.done=true
+ let you={name:'You',level:'Lane 2',rt:r.rt,total:dnf?Infinity:r.time,speed:v,color:'#51fa8a'}
+ let rows=[you,...r.cars].sort((a,b)=>a.total-b.total),place=rows.indexOf(you)
+ let fmt=t=>Number.isFinite(t)?t.toFixed(3):'—'
+ $('dragTitle').textContent=dnf?'Did not finish':place===0?'You won!':['1st','2nd','3rd','4th'][place]+' place'
+ $('dragRows').innerHTML=rows.map((p,i)=>'<tr'+(p===you?' class="myRun"':'')+'><td>'+(i+1)+'</td><td><b style="color:'+p.color+'">'+p.name+'</b><small>'+p.level+'</small></td><td>'+fmt(p.rt)+'</td><td>'+fmt(p.total-p.rt)+'</td><td><b>'+(isFinite(p.total)?fmt(p.total):'DNF')+'</b></td><td>'+(isFinite(p.total)?(p.speed*3.6).toFixed(1):'—')+'</td></tr>').join('')
+ $('rivalSheet').innerHTML=rows.filter(p=>p.build).map(rivalSlip).join('')
+ $('dragMargin').textContent=dnf?'60 second limit · Hold '+keyLabel(binding.KeyW)+' after green':(place?'Gap to winner  +':'Winning margin  ')+fmt(place?you.total-rows[0].total:rows[1].total-you.total)+' s'
+ $('raceSlip').showModal?.()
+ keys={};pressed={};audioTick()
+}
+function dragHUD(){
+ let r=dragRace,t=r.time,dist=clamp(px-dragStart,0,quarter)
+ let s=min(1,W/740,H/345)
+ ctx.save();ctx.scale(s,s)
+ let w=W/s
+ let entries=[...r.cars.map(c=>({...c,d:c.metres(t)})),{name:'You',color:'#60ff98',d:dist}]
+ entries.sort((a,b)=>b.d-a.d)
+ box(13,13,182,118,'#04110df2',9)
+ txt('¼ MILE   /   402.336 m',26,34,13,'#c6e4d3')
+ entries.forEach((c,i)=>{
+ let y=56+i*21
+ txt(c.name,26,y,13,c.color)
+ box(80,y-7,61,4,'#284037')
+ box(80,y-7,61*clamp(c.d/quarter),4,c.color)
+ txt(c.d>=quarter?'FIN':Math.floor(c.d)+'m',182,y,12,'#edf8f0','right')
+ })
+ box(w-195,13,182,82,'#04110df2',9)
+ txt('TOTAL TIME',w-180,33,12,'#a6bfaf')
+ txt(max(0,t).toFixed(3)+' s',w-180,61,25,'#fff')
+ txt(r.rt===null?'REACTION   —':'RT    '+r.rt.toFixed(3)+' s',w-180,83,13,'#79ffac')
+ if(t<1.1||r.rt===null){
+ let x=w/2,go=t>=0,col=r.early?'#ff6858':go?'#58ff8e':'#ffbf45'
+ box(x-125,13,250,99,'#04110df5',10)
+ for(let i=0;i<4;i++){
+ let lit=i===3?go:!go&&t>=i-3
+ let color=lit?(i===3?'#51ff89':'#ffb82e'):'#26332c'
+ ctx.shadowBlur=lit?16:0;ctx.shadowColor=color
+ circle(x-60+i*40,35,11,color);ctx.shadowBlur=0
+ if(lit)circle(x-63+i*40,32,3,'#fffda7')
+ }
+ txt(r.early?'RELEASE':!on?'ENGINE OFF':go?'GO!':t< -3?'STAGED':Math.ceil(-t).toString(),x,79,29,col,'center')
+ txt(r.early?'Release throttle, then launch':!on?'Press Start':go?'Hold '+keyLabel(binding.KeyW)+' to launch':'Wait for green',x,100,13,'white','center')
+ }
+ ctx.restore()
+}
+
+function resetRun(){resetEnergy();if(jet())jetInfo();if(crashed){on=true;$('status').textContent='ENGINE ON';$('status').style.color='';$('ignition').textContent='Stop'}clearStats();resetWorld();flightReset();hold=false;$("lock").classList.remove("on");tireTemp=cfg.ambient+cfg.warmers;acceleration=0;v=pos=lateral=drift=gear=shift=throttle=elapsed=record=boost=0;off=cut=spin=false;rev=on?idle:0;heat=72;until=0;keys={};pressed={};$('record').textContent=rocket()?'Spaceflight · 100 km':flying?'Runway 09 · 1,320 m':jet()?'Static thrust test':'0–100 km/h   —';if(boating)seaReset();if(dragRace)stageDrag()}
 function manual(){return !boating&&!jetCar()&&(cfg.box===1||cfg.box===2)}
 function controls(){
 $('walk').disabled=false;$('walk').textContent=road?'Get out':'Walk'
@@ -1869,6 +2379,13 @@ $('tip').textContent=flying?'W burn · ↑ tilt / ↓ upright · A D steer · S 
  $('subBoost').hidden=!isRocketSub()
 $('liftUp').textContent=moon?'Forward':'Pitch +'
 $('liftDown').textContent=moon?'Back':'Pitch −'
+if(rotorcraft()){
+ $('tip').textContent=flying?'W climb · S land · Release to hover · ↑ ↓ forward / back · A D turn · C camera · R reset':'Airframe to tune rotors · Engine to change power · W to spin up · Fly for vertical takeoff'
+ if(flying){
+ $('gas').innerHTML='Climb <kbd>W</kbd>';$('brake').textContent='Land · S'
+ $('liftUp').textContent='Forward ↑';$('liftDown').textContent='Back ↓'
+ }
+}
 if(moon){
 $('brake').textContent='Land · S'
 $('tip').textContent=flying?'W lift · S land · A D strafe · ↑ ↓ move · Drag to orbit · Double-click to reset view · X walk':'Drag to rotate · Scroll to zoom · X walk · Return to pad to fly'
@@ -1887,7 +2404,10 @@ if(boating){
 
  $('gas').parentElement.classList.toggle('flying',isSub()||isFireboat())
 }
+for(let id of ['tip','gas','brake','liftUp','liftDown'])hintTree($(id))
+recoveryControls()
 $('stage').classList.toggle('marine',boating);$('walk').hidden=boating
+if(dragRace)dragInstructions()
 }
 </script>
 <script>
@@ -1900,12 +2420,27 @@ const pipes=[
 [138,513,[0,.22,.15,.33,.09,.21],.53],[111,346,[0,.42,.21,.37,.21,.6],.52],
 [74,226,[0,.47,.18,.69,.31,.61,.14,.39],.8],[155,548,[0,.07,.14,.19,.14,.09,.06,.11],.6],
 [147,496,[.08,.21,.32,.23,.15,.27,.13,.22,.1,.05],.5],[97,456,[0,.2,.1,.26,.16,.33,.17,.23,.1,.22,0,.19],.38]]
-for(let i=10;i<designs.length;i++){
+for(let i=10;i<17;i++){
 const count=designs[i][1],rot=i<13
 let sequence=Array.from({length:count},(_,k)=>rot?k:(2*k)%count)
 if(i===16)sequence=[0,5,2,3,4,1]
 firing.push(rot?sequence.concat(sequence):sequence)
 pipes.push([[185,217,248,64,69,73,88][i-10],[648,712,809,196,240,273,319][i-10],sequence.map((_,k)=>rot?.21*k:.47*(1+sin(k*2.43))),rot?.42:.63])
+}
+// Opposed pairs reach top dead centre together, one revolution apart in the firing order.
+for(let id of [3,4,16,21,22,23,24]){
+ let pairs=designs[id][1]/2
+ let first=Array.from({length:pairs},(_,j)=>2*(j%2?(pairs-1-(j>>1)):j>>1)+(j%2))
+ firing[id]=first.concat(first.map(j=>j^1))
+}
+
+;[[0,1],[0,1,3,4,2],[0,5,1,4,7,2,6,3],[0,1],[0,3,2,1],[0,7,12,5,10,3,8,1,6,13,4,11,2,9]].forEach((order,i)=>firing[25+i]=order)
+for(let i=17;i<designs.length;i++){
+ let count=designs[i][1],w=i<=19||i>=31
+ if(w)firing[i]=Array.from({length:count},(_,k)=>4*((k*3+Math.floor(k/4))%(count/4))+[0,3,1,2][k%4])
+ if(i===20)firing[i]=[0,9,6,15,2,11,4,13,8,1,14,7,10,3,12,5]
+ let base=[104,87,73,83,81,125,111,94,148,128,92,72,166,99,68,63][i-17]
+ pipes[i]=[base,base*3.8+count*6,Array.from({length:count},(_,k)=>.09+.17*(k%(w?4:2))+.19*(1+sin(k*2.33))),w?.72:.57]
 }
 function voice(){
 if(source)for(let v of source){v.osc.stop();v.osc.disconnect();v.mix.disconnect()}
@@ -1920,7 +2455,7 @@ let t=i*dt
 wave.push(Math.sin(tau*lo*t)*Math.exp(-t*92)+.57*sin(tau*ring*t)*Math.exp(-t*263)+.35*sin(tau*890*t)*Math.exp(-t*500)+(diesel?.56:.18)*sin(tau*2380*t)*Math.exp(-t*930))
 }
 order.forEach((c,k)=>{
-let side=rows===2?(c%2?1:-1):c<n/2?-1:1
+let side=rows>1?(c%2?1:-1):c<n/2?-1:1
 let strength=1+.055*cos(7*c+1)+(cfg.layout===6?.15*side:0)
 let offset=k*length/order.length+delays[c]*.001/dt
 for(let [delay,amp] of [[0,1],[.33/lo,-.43],[.71/lo,.21]]){
@@ -1974,7 +2509,7 @@ ac.resume();$('audio').textContent='◖))  Sound on';$('audio').classList.remove
 }
 function audioTick(){
 if(!ac||!source)return
-let time=ac.currentTime,live=!muted&&!document.hidden&&on&&!$("help").open
+let time=ac.currentTime,live=!muted&&!document.hidden&&on&&!$("help").open&&!bindMenu.open&& !dragRace?.done
 if(rocket()||roadRocket()&&!hybrid()){
 let burn=live?mixedPods()?max(burnLevel,spool*.55+reheat*.25):max(spool,reheat):0
 jetLow.gain.setTargetAtTime(burn*(1.35+.14*sin(clock*43)),time,.05)
@@ -1983,7 +2518,7 @@ jetBand.frequency.setTargetAtTime(280+burn*385,time,.04)
 noiseGain.gain.setTargetAtTime(burn*.66,time,.04)
 gain.gain.setTargetAtTime(0,time,.02);whine.frequency.setTargetAtTime(145+spool*1250,time,.045);whineGain.gain.setTargetAtTime(live&&mixedPods()?spool*.032:0,time,.03)
 return}
-jetLow.gain.setTargetAtTime(boating&&live?seaBurn*1.26+min(.2,v*.006):roadRocket()&&live?spool*1.32:live&&(jet()||hybrid())?.08+.95*spool**3+.51*reheat:0,time,.065)
+jetLow.gain.setTargetAtTime(rotorcraft()&&live?(.24+1.6*Math.pow(.5+.5*cos(prop*bladesN()),4))*rotorRPM()/430:boating&&live?seaBurn*1.26+min(.2,v*.006):roadRocket()&&live?spool*1.32:live&&(jet()||hybrid())?.08+.95*spool**3+.51*reheat:0,time,rotorcraft()?.006:.065)
 jetBand.frequency.setTargetAtTime(jet()||hybrid()?300+spool*1180/(1+.71*bypass()):870,time,.085)
 if(jet()){
 jetBass.frequency.setTargetAtTime(96+spool*255/nozzle()/(1+.38*bypass())+reheat*63,time,.075)
@@ -1994,6 +2529,7 @@ whineGain.gain.setTargetAtTime(live?.016+.026*spool:0,time,.05)
 return}
 if(roadRocket())jetBass.frequency.setTargetAtTime(80+spool*40,time,.07)
 exhaustTick(time)
+if(rotorcraft())jetBass.frequency.setTargetAtTime(84+rotorRPM()*.1,time,.04)
 if(boating)jetBass.frequency.setTargetAtTime(isSub()?88:127,time,.05)
 gain.gain.setTargetAtTime(live&&!cut?(isSub()?.28:1)*exhaustLoad()*clamp(rev/idle)*[1.13,1,.76,.54][cfg.silencer]:0,time,.017)
 bass.frequency.setTargetAtTime(11500/cfg.resonance,time,.04);bass.gain.setTargetAtTime(3+cfg.pipeSize*.036+cfg.soundBass,time,.04);filter.frequency.setTargetAtTime(cfg.highNote*.01*[1.48,1,.67,.42][cfg.silencer]*(620+throttle*2850+rev*.19)*clamp(Math.sqrt(.52*n/liters),.74,1.35),time,.04)
@@ -2019,7 +2555,7 @@ checkBarrier()
 }
 function jetDrive(dt,c,brake){
 let [grip,,normal]=roadForces(c,dt,throttle,brake),m=gross()
-let dragArea=c.drag*c.area+podDrag()+c.aero*.0011+c.wing*.025+c.kit*.0006+[0,.035,.08,.012,.065,.145][c.body]
+let dragArea=c.drag*c.area+podDrag()+c.aero*.0011+c.wing*.025+c.kit*.0006+[0,.035,.08,.012,.065,.145,-.034,-.018,-.046][c.body]
 let resistance=.5*1.225*density()*dragArea*v*v/m+(off?1.9:.14*c.rolling*.01*(32/c.psi)**.55)
 let braking=brake?grip*normal*min(1,c.brakes/100)*(1-.006*abs(c.bias-63)):0
 // Stowed thrust at idle, a deflector for reverse and a thrust dump under braking.
@@ -2045,10 +2581,11 @@ spread=travel*travel*(3-2*travel)
 if(!travel&&restoreBlock)restoreShell()
 clock+=dt;shift=max(0,shift-dt)
 opening+=((hood?1.23:0)-opening)*(1-Math.exp(-dt*7));if(!hood&&opening<.01)opening=0;let gas=(held('gas')||hold&&!road)&&on&&!shift&&!((flying||jetCar())&&held('brake'))?pedal:0,brake=held('brake'),c=cfg
+if(flying&&heli()&&on)gas=held("gas")&&!brake?pedal:airborne?(brake?.67:.73):.18
 throttle+=(gas-throttle)*(1-Math.exp(-dt*12));let targetBoost=on?boostAt(rev)*throttle*(road&&!flying&&gear<2?c.gate*.01:1):0
 boost+=(targetBoost-boost)*(1-Math.exp(-dt*c.response*.01*(targetBoost< boost?10:hasTurbo()&&!(c.charger===7&&rev<3000)?3.6*(55/c.diameter)*(.82/c.housing):19)))
 let anim=dt*((slow||inspect)&&!road?cfg.slowRate*.01:1)
-if(inHangar())prop=(prop+anim*min(2750,rev)*tau/60)%tau
+if(inHangar())prop=(prop+anim*(heli()?rotorRPM():min(2750,rev))*tau/60)%tau
 blowerAngle=(blowerAngle+anim*rev*tau*c.pulley/60)%tau;turbine=(turbine+anim*(on?20+boost*280:0)*tau)%tau
 if(rocket()){rocketStep(dt);sampleCar(dt);return}
 if(jet()){
@@ -2078,8 +2615,9 @@ else if(gear>0&&wheelRPM(gear)<limit*(gas?.4:.24)&&wheelRPM(gear-1)<limit*(c.upA
 let [grip,traction,normal]=roadForces(c,dt,load,brake),ratio=c.final*ratios[gear],wheelForce=shift?0:tor*ratio*([.9,.9,.82][c.driveType]+c.efficiency*.01)/(c.radius/1000)
 if(c.tc)wheelForce=min(wheelForce,traction*gross()*(c.tc===2?.985:1.09));spin=wheelForce/gross()>traction+.15&&!brake
 if(on){let aim=max(idle+load*min(c.clutch,limit*.52),wheelRPM(gear)+(spin?load*limit*.19:0));rev+=((shift?max(idle,rev-1400):min(limit+20,aim))-rev)*(1-Math.exp(-dt*15))}
-let resistance=.5*1.225*density()*(c.drag*c.area+podDrag()+c.aero*.0011+c.wing*.025+c.kit*.0006+[0,.035,.08,.012,.065,.145][c.body])*v*v/gross()+(off?1.9:.14*c.rolling*.01*(32/c.psi)**.55)+(1-load)*min(1.8,v*.035*ratio/3)
+let resistance=.5*1.225*density()*(c.drag*c.area+podDrag()+c.aero*.0011+c.wing*.025+c.kit*.0006+[0,.035,.08,.012,.065,.145,-.034,-.018,-.046][c.body])*v*v/gross()+(off?1.9:.14*c.rolling*.01*(32/c.psi)**.55)+(1-load)*min(1.8,v*.035*ratio/3)
 driveForce=brake?0:min(traction*(spin?.89:1)*gross(),wheelForce)
+if(c.ers)driveForce+=energyStep(dt,brake,load,traction,grip*normal*min(1,c.brakes/100)*(1-.006*abs(c.bias-63)))
 let accel=driveForce/gross()-resistance
 if(reverse&&v>13)accel=min(accel,-1);if(on&&wheelRPM(gear)>limit)accel=min(accel,-.7)
 if(hybrid()&&!brake){driveForce+=jetForce;accel+=jetForce/gross()}
@@ -2098,36 +2636,158 @@ heat+=((on?87+load*([0,-6,-2,2][c.blockMat]+32+(rotary()?10:0)+(radial()?6-c.fin
 phase=(phase+rev/60*dt*((slow||inspect)&&!road?cfg.slowRate*.01:1))%6
 }
 const map={KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'}
+const bindGroups=[
+ ['Movement',['KeyW','Throttle / forward / lift'],['KeyS','Brake / back / land'],['KeyA','Steer or move left'],['KeyD','Steer or move right'],['ShiftLeft','Run / rocket boost']],
+ ['Flight, water & arrows',['ArrowUp','Pitch up / forward / surface'],['ArrowDown','Pitch down / back / dive'],['ArrowLeft','Turn left'],['ArrowRight','Turn right'],['Space','Slow motion / jump / rover brake']],
+ ['Vehicles & garage',['KeyE','Get in / shift up'],['KeyQ','Shift down'],['KeyF','Reverse'],['KeyG','Enter or leave garage'],['KeyH','Open or close hood']],
+ ['View & session',['KeyC','Change camera'],['KeyX','Walk / return'],['KeyV','Expand view'],['KeyT','Toggle telemetry'],['KeyR','Reset run / repair']]
+]
+const bindRows=bindGroups.flatMap(group=>group.slice(1)),bindDefault=Object.fromEntries(bindRows.map(([key])=>[key,key])),bindStore='greenline.keys.v1'
+const bindMenu=$('bindMenu'),bindButtons={},bindNames=Object.fromEntries(bindRows)
+let binding={...bindDefault},bindDraft,bindCapture='',bindSwap=''
+function validBind(k){return typeof k==='string'&&/^(Key[A-Z]|Digit[0-9]|Numpad[0-9]|Arrow(Up|Down|Left|Right)|Space|ShiftLeft|Minus|Equal|Comma|Period|Slash|Backquote|BracketLeft|BracketRight|Backslash|Semicolon|Quote|Enter|Backspace|Home|End|PageUp|PageDown|Insert|Delete)$/.test(k)}
+try{
+ let saved=JSON.parse(localStorage.getItem(bindStore)),values=bindRows.map(([key])=>saved?.[key])
+ if(values.every(validBind)&&new Set(values).size===values.length)for(let [key] of bindRows)binding[key]=saved[key]
+}catch{}
+function keyLabel(code){
+ return ({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',ShiftLeft:'Shift',Minus:'-',Equal:'=',Comma:',',Period:'.',Slash:'/',Backquote:'\x60',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'"})[code]||code.replace(/^(Key|Digit)/,'').replace('Numpad','Num ')
+}
+function keyHint(text){
+ return text.replace(/\b(?:WASD|Shift|Space(?! begins)|[WSADCEQFGHXRVT])\b|[↑↓⇧]|←(?= (?:\/ )?→)|(?<=← )→|(?<=← \/ )→/g,s=>{
+ if(s==='WASD')return [...s].map(c=>keyLabel(binding['Key'+c])).join(' ')
+ let k=({Shift:'ShiftLeft','⇧':'ShiftLeft','↑':'ArrowUp','↓':'ArrowDown','←':'ArrowLeft','→':'ArrowRight',Space:'Space'})[s]||'Key'+s
+ return keyLabel(binding[k])
+ })
+}
+function gameCode(code){
+ if(code==='Escape')return code
+ let found=bindRows.find(([k])=>binding[k]===(code==='ShiftRight'?'ShiftLeft':code))
+ return found?found[0]:''
+}
+const bindHints=[]
+function refreshHints(){
+ for(let [node,original] of bindHints)node.nodeValue=keyHint(original)
+ $('walk').title=keyHint('Walk on foot (X)')
+ $('wide').title=keyHint('Toggle expanded view (V)')
+}
+function hintTree(el,remember=false){
+ for(let node of el?.childNodes||[]){
+ if(node.nodeType===3){
+ if(remember)bindHints.push([node,node.nodeValue])
+ node.nodeValue=keyHint(node.nodeValue)
+ }else hintTree(node,remember)
+ }
+}
+function bindPaint(message){
+ for(let [k,b] of Object.entries(bindButtons)){
+ let active=k===bindCapture
+ b.classList.toggle('capture',active)
+ b.classList.toggle('custom',bindDraft[k]!==k)
+ b.lastChild.textContent=active&&!bindSwap?'Press key':keyLabel(bindDraft[k])
+ }
+ $('bindNotice').textContent=message||'Select an action and press a new key. Changes apply across modes. F2 opens this menu.'
+ $('bindSave').disabled=!!bindCapture
+}
+function bindListen(k){
+ bindCapture=k;bindSwap=''
+ bindPaint('Press a key for '+bindNames[k]+'. Esc cancels.')
+}
+function openBindings(){
+ if(bindMenu.open)return
+ if($('help').open)$('help').close()
+ window.onblur()
+ bindDraft={...binding};bindCapture=bindSwap=''
+ bindPaint()
+ bindMenu.showModal();$('bindGrid').scrollTop=0
+}
+function captureBinding(e){
+ e.preventDefault()
+ if(e.repeat)return
+ if(e.code==='Escape'){bindCapture=bindSwap='';bindPaint();return}
+ let physical=e.code==='ShiftRight'?'ShiftLeft':e.code
+ if(e.ctrlKey||e.metaKey||e.altKey||!validBind(physical)){
+ bindPaint('Choose a single letter, number, arrow or other standard key. Esc cancels.');return
+ }
+ let chosen=bindCapture,other=bindRows.find(([k])=>k!==chosen&&bindDraft[k]===physical)?.[0]
+ if(other&&bindSwap!==physical){
+ bindSwap=physical;bindPaint(keyLabel(physical)+' is assigned to '+bindNames[other]+'. Press '+keyLabel(physical)+' again to swap, or Esc to cancel.');return
+ }
+ if(other)bindDraft[other]=bindDraft[chosen]
+ bindDraft[chosen]=physical;bindCapture=bindSwap=''
+ bindPaint(bindNames[chosen]+'  →  '+keyLabel(physical)+(other?'     /     '+bindNames[other]+'  →  '+keyLabel(bindDraft[other]):'')+'. Save keys to apply.')
+}
+if(bindMenu.showModal){
+ for(let [title,...rows] of bindGroups){
+ let section=document.createElement('div'),h=document.createElement('h3')
+ h.textContent=title;section.append(h)
+ for(let [k,label] of rows){
+ let b=document.createElement('button'),caption=document.createElement('span')
+ caption.textContent=label;b.append(caption,document.createElement('b'));b.onclick=()=>bindListen(k)
+ section.append(b);bindButtons[k]=b
+ }
+ $('bindGrid').append(section)
+ }
+ for(let id of ['help','footGuide','walkHelp','walkHood','roverBoost','subBoost'])hintTree($(id),true)
+ refreshHints()
+ $('bindOpen').onclick=$('bindGuide').onclick=openBindings
+ $('bindClose').onclick=$('bindCancel').onclick=()=>bindMenu.close()
+ $('bindReset').onclick=()=>{bindDraft={...bindDefault};bindCapture=bindSwap='';bindPaint('Default keys restored. Save keys to apply or Cancel to keep your current keys.')}
+ $('bindSave').onclick=()=>{
+ if(bindCapture)return
+ binding={...bindDraft};let stored=true
+ try{localStorage.setItem(bindStore,JSON.stringify(binding))}catch{stored=false}
+ bindMenu.close();refreshHints();controls()
+ if(walker){$('walk').textContent='Return';fleetMenu()}
+ msg(stored?'Key bindings saved':'Keys applied for this session only')
+ }
+ bindMenu.onclose=()=>{if(bindMenu.open)return;bindCapture=bindSwap='';window.onblur()}
+}
+
 document.addEventListener('keydown',e=>{
+if(bindMenu.open){
+ if(bindCapture)captureBinding(e)
+ else if(e.code==='F2'){e.preventDefault();if(!e.repeat)bindMenu.close()}
+ return
+}
+if($('raceSlip').open){if(gameCode(e.code)==='KeyR'&&!e.repeat){e.preventDefault();resetRun()}return}
 if($('help').open||e.altKey||e.metaKey||e.ctrlKey)return
-if(e.code==='KeyX'){e.preventDefault();if(!e.repeat)toggleWalk();return}
+if(e.target===$('findTune'))return
+if(e.code==='F2'){e.preventDefault();if(!e.repeat)openBindings();return}
+let code=gameCode(e.code)
+if(!code)return
+if(!flying&&!walker&&['SELECT','INPUT'].includes(e.target.tagName)&&e.code.startsWith('Arrow'))return
+if(e.code==='Enter'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return
+if(e.code!=='Space'&&code!=='Escape')e.preventDefault()
+if(code==='KeyX'){e.preventDefault();if(!e.repeat)toggleWalk();return}
 if(walker){
-if(walker.driving&&['KeyC','Space','KeyR','KeyE','Escape','KeyG'].includes(e.code)){
+if(!walker.driving&&code==='KeyC'){e.preventDefault();if(!e.repeat)switchFootCam();return}
+if(walker.driving&&['KeyC','Space','KeyR','KeyE','Escape','KeyG'].includes(code)){
 e.preventDefault()
-if(e.code==='Space')walker.keys.Space=true
+if(code==='Space')walker.keys.Space=true
 if(!e.repeat){
-if(e.code==='KeyC')toggleRoverCam()
-if(e.code==='KeyE'||e.code==='Escape')leaveRover()
-if(e.code==='KeyR')recoverRover()
-if(e.code==='KeyG')walkDoor()
+if(code==='KeyC')toggleRoverCam()
+if(code==='KeyE'||code==='Escape')leaveRover()
+if(code==='KeyR')recoverRover()
+if(code==='KeyG')walkDoor()
 }
 return}
-if(moon&&!walker.inside&&e.code==='Space'){e.preventDefault();if(!e.repeat&&!moonJump)jumpRate=2.4;return}
-if(e.code==='KeyV'&&!e.repeat)$('wide').click()
-if(['KeyE','KeyG','KeyH','Escape','KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','ShiftLeft','ShiftRight'].includes(e.code)){
-e.preventDefault();walker.keys[e.code]=true
-if(!e.repeat){if(e.code==='KeyE')boardNearest();if(e.code==='KeyG')walkDoor();if(e.code==='KeyH')walkHood();if(e.code==='Escape')endWalk()}}
+if(moon&&!walker.inside&&code==='Space'){e.preventDefault();if(!e.repeat&&!moonJump)jumpRate=2.4;return}
+if(code==='KeyV'&&!e.repeat)$('wide').click()
+if(['KeyE','KeyG','KeyH','Escape','KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','ShiftLeft','ShiftRight'].includes(code)){
+e.preventDefault();walker.keys[code]=true
+if(!e.repeat){if(code==='KeyE')boardNearest();if(code==='KeyG')walkDoor();if(code==='KeyH')walkHood();if(code==='Escape')endWalk()}}
 return}
-if(hasMarineRockets()&&['ShiftLeft','ShiftRight'].includes(e.code)){keys[e.code]=true;if(!e.repeat)startAudio();return}
-if(isSub()&&['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();keys[e.code==='ArrowUp'?'liftUp':'liftDown']=true;return}
-if(!flying&&['INPUT','SELECT'].includes(e.target.tagName)&&e.code.startsWith('Arrow'))return
-let k=flying&&e.code==='ArrowUp'?'liftUp':flying&&e.code==='ArrowDown'?'liftDown':map[e.code];if(k){e.preventDefault();keys[k]=true;if(k==='gas'&&!e.repeat)startAudio()}
-if(e.code==='Space'&&!road&&!(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))){e.preventDefault();slow=true}
-if(!e.repeat&&road&&!flying&&manual()&&!reverse){if(e.code==='KeyE')change(1);if(e.code==='KeyQ')change(-1)}
-if(!e.repeat){if(e.code==='KeyG')enterShop();if(e.code==='KeyR')resetRun();if(e.code==='KeyT'){if(document.body.classList.contains('wide'))$('wide').click();showStats(!telemetry)};if(e.code==='KeyH')toggleHood();if(e.code==='KeyV'||e.code==='Escape'&&document.body.classList.contains('wide'))$('wide').click();if(e.code==='KeyF'&&road)switchGear();if(e.code==='KeyC'&&road)$('cam').click()}
+if(hasMarineRockets()&&['ShiftLeft','ShiftRight'].includes(code)){keys[code]=true;if(!e.repeat)startAudio();return}
+if(isSub()&&['ArrowUp','ArrowDown'].includes(code)){e.preventDefault();keys[code==='ArrowUp'?'liftUp':'liftDown']=true;return}
+
+let k=flying&&code==='ArrowUp'?'liftUp':flying&&code==='ArrowDown'?'liftDown':map[code];if(k){e.preventDefault();keys[k]=true;if(k==='gas'&&!e.repeat)startAudio()}
+if(code==='Space'&&!road&&!(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))){e.preventDefault();slow=true}
+if(!e.repeat&&road&&!flying&&manual()&&!reverse){if(code==='KeyE')change(1);if(code==='KeyQ')change(-1)}
+if(!e.repeat){if(code==='KeyG')enterShop();if(code==='KeyR')resetRun();if(code==='KeyT'){if(document.body.classList.contains('wide'))$('wide').click();showStats(!telemetry)};if(code==='KeyH')toggleHood();if(code==='KeyV'||code==='Escape'&&document.body.classList.contains('wide'))$('wide').click();if(code==='KeyF'&&road)switchGear();if(code==='KeyC'&&road)$('cam').click()}
 })
-document.addEventListener('keyup',e=>{keys[e.code]=false;keys[map[e.code]]=false;if(e.code==='ArrowUp')keys.liftUp=false;if(e.code==='ArrowDown')keys.liftDown=false;if(e.code==='Space')slow=false})
-document.addEventListener('keyup',e=>{if(walker)delete walker.keys[e.code]})
+document.addEventListener('keyup',e=>{let code=gameCode(e.code);if(!code)return;keys[code]=false;if(!flying||!["ArrowUp","ArrowDown"].includes(code))keys[map[code]]=false;if(code==='ArrowUp')keys.liftUp=false;if(code==='ArrowDown')keys.liftDown=false;if(code==='Space')slow=false})
+document.addEventListener('keyup',e=>{let code=gameCode(e.code);if(walker)delete walker.keys[code]})
 window.onblur=()=>{if(walker)walker.keys={};hold=false;$("lock").classList.remove("on");keys={};pressed={};slow=false}
 document.onvisibilitychange=()=>{if(ac){if(document.hidden)ac.suspend();else if(!muted)ac.resume()}}
 for(let id of ['gas','brake','left','right','liftUp','liftDown','subBoost']){
@@ -2136,7 +2796,7 @@ let el=$(id);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pressed[id]=
 $('ignition').onclick=()=>{if(crashed){resetRun();return}on=!on;hold=false;$('lock').classList.remove('on');if(on){startAudio();rev=idle}controls()}
 $('up').onclick=()=>change(1);$('down').onclick=()=>change(-1)
 $('restart').onclick=resetRun;$('guide').onclick=()=>$('help').showModal()
-$('reset').onclick=()=>{if(roadRocket()){for(let id in fields)if(id.startsWith('rc'))set(id,fields[id].val);selectDrive(cfg.carJet,true);return}if(rocket()){for(let id in fields)if(id.startsWith('rk')||moon&&id.startsWith('lm'))set(id,fields[id].val);shipPreset();mode('garageView');return}if(jet()){for(let id in fields)if(id.startsWith('jet'))set(id,id==='jetCore'&&!jetCar()?max(0,cfg.plane===4?0:cfg.plane-2):fields[id].val)}else for(let id in fields)set(id,fields[id].val);correctMounts();rememberPositions();build(true)}
+$('reset').onclick=()=>{if(rotorcraft()){for(let id of ['rotorSize','heliLoad','cyclicRate','bodyColor','panelMat'])set(id,fields[id].val);mode('garageView');return}if(roadRocket()){for(let id in fields)if(id.startsWith('rc'))set(id,fields[id].val);selectDrive(cfg.carJet,true);return}if(rocket()){for(let id in fields)if(id.startsWith('rk')||moon&&id.startsWith('lm'))set(id,fields[id].val);shipPreset();mode('garageView');return}if(jet()){for(let id in fields)if(id.startsWith('jet'))set(id,id==='jetCore'&&!jetCar()?max(0,cfg.plane===4?0:cfg.plane-2):fields[id].val)}else for(let id in fields)set(id,fields[id].val);correctMounts();rememberPositions();build(true)}
 </script>
 <script>
 let ctx,W,H
@@ -2156,7 +2816,7 @@ function bolt(x,y,r=5){circle(x,y,r+1,'#0c131a');circle(x,y,r,'#95a7b3');circle(
 let yaw=.91,pitch=.215,zoom=1,exposed=true,orbit=false,inspect=false,draggers=new Map(),sceneKey='',fixed=[],mesh=[],bank=0,bankCos=1,bankSin=0
 const view=$('view'),buffer3=document.createElement('canvas'),raster=buffer3.getContext('2d')
 let pixels,depth,colors
-function cameraReset(){$('stage').classList.remove('focused');focusBay=false;$('focusBay').textContent='Engine bay';yaw=garage?.75:jet()?.68:radial()?1.38:rotary()?1.18:.91;pitch=inHangar()?.38:garage?.263:radial()?.12:.215;zoom=1;orbit=false;$('orbit').classList.remove('on')}
+function cameraReset(){$('stage').classList.remove('focused');focusBay=false;$('focusBay').textContent='Engine bay';yaw=garage?(backBay()&&!hangar?-.83:.75):jet()?.68:radial()?1.38:rotary()?1.18:.91;pitch=inHangar()?.38:garage?.263:radial()?.12:.215;zoom=1;orbit=false;$('orbit').classList.remove('on')}
 $('home').onclick=()=>{transition();cameraReset()}
 $('shell').onclick=()=>{restoreBlock=false;exposed=!exposed;$('shell').textContent=exposed?'Show block':'Cutaway'}
 $('orbit').onclick=()=>{$('orbit').classList.toggle('on',orbit=!orbit)}
@@ -2239,7 +2899,7 @@ bankCos=oldC;bankSin=oldS
 function hardware(moving,half,deck,angle){
 let c=cfg,t=c.charger,body=[0xb3c1cc,0xe4ab48,0x424958,0xc67a48,red][c.finish]
 if(!t)return
-let top=deck*cos(angle)+55,roof=rows===1?deck+68:max(118,top+13),length=min(half*1.6,122+c.swept*53),r=23+c.swept*4
+let top=deck*cos(angle)+55,roof=rows===4?deck+88:rows===1?deck+68:max(118,top+13),length=min(half*1.6,122+c.swept*53),r=23+c.swept*4
 if(hasBelt()&&t!==6){
 let yy=roof+r+6,front=half+57,pr=clamp(48/c.pulley,14,44)
 if(!moving){
@@ -2297,10 +2957,11 @@ let ideal=[36,57,76,91,72,38,39,7][c.tire],opt=[34,32,29,27,20,33,26,29][c.tire]
 tireTemp+=(c.ambient+v*.74+(spin?90:0)+(brake?56:0)+load*10-c.weather*7-tireTemp)*dt*.08
 let grip=[dry,wet,dirt,snow][c.weather][c.tire]*pow((c.width+c.rearWidth*.5)/255,.23)*(1-min(.34,.00083*((c.psi-opt)**2+(c.psi+c.rearPsi-opt)**2)/2))*(1-min(.22,.007*((c.camber+1)**2+(c.camber+c.rearCamber+1)**2)/2))*(1-min(.28,.000042*(tireTemp-ideal)**2))*(off?.45:1)
 grip*=1-damage*.24;mu=grip
-let front=clamp(c.balance/100-(reverse?-1:1)*acceleration*c.cg/(c.base*9.81),.15,.85),normal=9.81*(1+(c.aero+c.wing*c.wing*17)/gross()*(v/55.56)**2*density())
+let front=clamp(staticFront(c)-(reverse?-1:1)*acceleration*c.cg/(c.base*9.81),.15,.85),normal=9.81*(1+(c.aero+c.wing*c.wing*17)/gross()*(v/55.56)**2*density())
 frontShare=front;return [grip,grip*normal*[front,1-front,.97][c.driveType],normal]
 }
 function readouts(){if($('lock').textContent!==(hold?'Release':'Hold throttle'))$('lock').textContent=hold?'Release':'Hold throttle';
+energyDisplay()
 if(roadRocket()&&!hybrid()){
 $('usage').style.color=''
 for(let [id,t] of Object.entries({psiLive:round(motorFuel)+' kg',iat:round(cfg.ambient)+' °C',usage:motorFlow.toFixed(1)+' kg/s',draw:mach().toFixed(2),lph:(motorFuel/propRate()).toFixed(1)+' s',rubber:(thrust*1000/jetBaseMass()/9.81).toFixed(2)}))$(id).textContent=t
@@ -2328,6 +2989,10 @@ return}
 let load=on&&!cut?throttle:0
 for(let [id,text] of Object.entries({psiLive:boost.toFixed(2)+' bar',iat:round(airTemp)+' °C',usage:round(duty*load*100)+'%',draw:round(hp(loss*load,rev))+' hp',lph:rateNow().toFixed(1)+' L/h',rubber:round(tireTemp)+' °C'}))$(id).textContent=text
 $('usage').style.color=duty*load>1?'#ff7150':''
+if(rotorcraft()){
+ $('rubber').textContent=round(rotorRPM())+' rpm'
+ $('record').textContent=flying?(airborne?'Altitude · '+alt.toFixed(1)+' m':'Skids down'):'Helipad · Runway 09'
+}
 if(boating){$('rubber').textContent=round(propSlip*100)+'%';$('record').textContent='Buoys · Lap '+(laps+1)+' · '+markIndex+' / 6'}
 if(hybrid()){
 $('iat').textContent=thrust.toFixed(1)+' kN'
@@ -2371,7 +3036,7 @@ if(garage){hangar=!hangar;mode('garageView');return}
 if(turbineBench){mode('bench');return}
 if(jetCar()){cfg.carJet=0;mode('bench');return}
 hangar=!jet()
-if(hangar&&cfg.plane<2){set('plane',2);set('jetCore',0)}
+if(hangar&&(cfg.plane<2||heli())){set('plane',2);set('jetCore',0)}
 mode('bench')
 }
 // Epitrochoid in the plane perpendicular to the eccentric shaft.
@@ -2498,7 +3163,7 @@ tilt(0)
 function model(moving){
 if(rotary())return wankel(moving);if(radial())return starEngine(moving)
 let count=n/rows,space=cfg.bore+17,len=count*space,half=len/2,r=cfg.stroke/2,rod=cfg.stroke*1.62+12,deck=r+rod+21+cfg.stroke/(cfg.cr-1),radius=cfg.bore*.463
-let angle=cfg.layout===16?Math.PI/2:[0,0,0,90,90,30,45,45,36,30][cfg.layout]*Math.PI/180
+let angle=wMotor()?.30:cfg.layout===20?Math.PI/4:boxer()||cfg.layout===16?Math.PI/2:cfg.layout>=25?[0,0,0,45,45,360/14][cfg.layout-25]*Math.PI/180:[0,0,0,90,90,30,45,45,36,30][cfg.layout]*Math.PI/180
 tilt(0)
 let piece=mesh.length
 hardware(moving,half,deck,angle)
@@ -2521,7 +3186,7 @@ piece=mesh.length
 for(let j=0;j<8;j++){let a=j*tau/8+phase*tau;cyl(0,half+40,28*cos(a),28*sin(a),5,6,bright,6,a);liftPart(piece,0,155);piece=mesh.length;cyl(0,-half-31,54*cos(a),54*sin(a),10,5,dark,10);liftPart(piece,0,-152);piece=mesh.length}
 }
 for(let b=0;b<rows;b++){
-let sign=b===0?1:-1;tilt(sign*angle)
+let sign=b%2?-1:1;tilt(sign*(rows===4&&b>=2?1.01:angle))
 piece=mesh.length
 if(!moving){
 block(0,deck+9,0,len+8,18,space+2,slate)
@@ -2557,7 +3222,7 @@ cyl(0,0,deck-100,sign*(space/2+48),17,len+38,bronze,14)
 for(let side of [-1,1])tube(half+16,0,side*49,deck+17,side*29,5,black)
 }}
 for(let j=0;j<count;j++){
-let idx=j*rows+b,x=(j-(count-1)/2)*space+(rows===2?sign*8:0)
+let idx=j*rows+b,x=(j-(count-1)/2)*space+(rows===4?[8,-8,25,-25][b]:rows===2?sign*8:0)
 if(!moving){
 piece=mesh.length
 cyl(1,x,deck+58,0,10,8,dark,8)
@@ -2571,7 +3236,7 @@ continue
 }
 let f=(phase+2-firing[cfg.layout].indexOf(idx)*2/n)%2,a=tau*f,Y=r*cos(a),Z=r*sin(a),py=Y+Math.sqrt(rod*rod-Z*Z)
 let pin=x+(rows===2?sign*6:0)
-cyl(0,pin,Y,Z,14,32,steel,12)
+cyl(0,pin,Y,Z,14,rows===4?16:32,steel,12)
 tube(pin,-Y*.46,-Z*.46,Y,Z,10,slate)
 cyl(0,pin,-Y*.46,-Z*.46,19,18,dark,14)
 if(!exposed)continue
@@ -2627,13 +3292,27 @@ return type>=5||abs(z-stripZ(z))>=58||abs(x-stripX(x)-390)>=699}
 function streetObjects(i,j,add){
 if(i===0&&j===0)add(shopX,shopZ,8,7.8,13,6.5)
 let x=i*300,z=j*300
+// Offices, residential courts and low shops share the collision generator.
+for(let row of [66,233]){
+ for(let col of [64,123,184,242]){
+ let seed=abs(sin((x+col)*23+(z+row)*31))
+ if(seed<.16||j%6===0&&row===233&&col<=184)continue
+ let floors=2+Math.floor(seed*(i%3===0?12:6))
+ add(x+col,z+row,1,floors*3.7+1,13+Math.floor(seed*5),12)
+ }
+}
+if(i===0&&j===-1)for(let col of [54,90,153,208])add(col,-26,1,col===90?23:9,12,11)
+
 for(let k=0;k<9;k++){
 let a=24+k*31,seed=abs(sin(i*73+j*41+k*52)),city=(i%4+4)%4===1
 for(let side of [1,-1]){
 let b=side===1?26:274,t=seed*1.5+.5
 if(city||k===3&&j%2===0)add(x+a,z+b,1,city?t*19:6,11,12)
 else add(x+a,z+b+seed*9,2,t,.39,.39)
-if(k>0&&k<8)add(x+b,z+a,2,t,.38,.38)
+if(k>0&&k<8){
+ if(k%3===1)add(x+b,z+a,1,6+Math.floor(seed*4)*3.7,11,12)
+ else add(x+b,z+a,2,t,.38,.38)
+}
 }
 if(k%2===0){add(x+a,z+7.7,3,1);add(x-7.7,z+a,3,1)}
 }
@@ -2717,6 +3396,14 @@ collectObjects()
 let C=cos(heading),S=sin(heading),A=abs(C),B=abs(S),dir=reverse?-1:1
 let hulls
 if(flying&&rocket())hulls=[[0,0,1,1,0,ship().height*.001]]
+else if(flying&&heli()){
+ let r=rotorR()
+ hulls=[[0,0,1.88,.78,0,2.28],[-r*.65,0,r*.52,.21,1.1,1.97],[-r-.75,0,.42,.39,.96,2.61]]
+ for(let j=-5;j<=5;j++){
+ let z=r*j/5,y=2.6-z*sin(bankAngle)
+ hulls.push([0,z,r*Math.sqrt(1-(j/5.5)**2),r*.1,y-.17,y+.17])
+ }
+}
 else if(flying&&jet()){
 let L=jetSpan()
 hulls=[[0,0,4.98,.51,.56,1.87],[1.45,0,1.47,.47,1.8,2.42],[-4,0,.97,2.15,1.27,1.5],[0,0,.26,1.26,0,.85],[2.85,0,.23,.15,0,.85]]
@@ -2793,8 +3480,9 @@ return [x-Math.sign(x)*q*495,max(0,y+q*(110+80*sin(z*.013))+k*54*sin(x*.015)),z-
 }
 
 const paints=[0xff5228,0x1478ee,0xffc52a,0x0cae97,0xa451e4,0xe8eeee,0x303644,0xba1935,0x7292a0,0x29ed62]
+group('coach',[['rotorSize','Rotor diameter',100,[85,110,1],'%'],['heliLoad','Payload',60,[0,650,10],' kg'],['cyclicRate','Control response',100,[50,130,5],'%']])
 group('coach',[
-['body','Body style',0,['Fastback GT','Sport hatch','Roadster','Sport sedan','Touring wagon','Street pickup']],
+['body','Body style',0,['Fastback GT','Sport hatch','Roadster','Sport sedan','Touring wagon','Street pickup','Apex S · Wedge','Veloce GT · Berlinetta','Tempest R · Hypercar']],
 ['panelMat','Body panel material',0,skins],['bodyColor','Body color',9,['Lava','Cobalt','Sunburst','Jade','Ultraviolet','Pearl','Graphite','Crimson','Glacier','Circuit green']],
 ['stripe','Racing stripes',1,['Clean','Carbon black','Ice white']],
 ['kit','Fender extension',35,[0,95,5],' mm'],['wing','Rear spoiler',1,['None','Lip','GT wing']],
@@ -2809,7 +3497,14 @@ group('pipesTab',[
 ['outlet','Tailpipes',2,['Single','Dual','Quad','Center pair']],['tipDia','Tip diameter',92,[55,140,1],' mm'],
 ['tipFinish','Tip finish',0,['Chrome','Carbon','Burnt titanium','Copper']],['pipeSize','Exhaust bore',72,[40,115,1],' mm'],['silencer','Muffler',1,['Straight pipe','Sport','Touring','Quiet']],['resonance','Resonator length',42,[12,92,1],' cm']])
 $('wide').onclick=()=>{$('wide').textContent=document.body.classList.toggle('wide')?'Restore ↙':'Expand ↗'}
-function setFocus(b){transition();wideShop=false;$('stage').classList.toggle('focused',b);focusBay=b;$('focusBay').textContent=b?'Whole car':'Engine bay';if(b){yaw=1.02;pitch=.61;zoom=1}else cameraReset()}
+function backBay(c=cfg){return !!c&&c.carJet!==1&&!!c.placement}
+function staticFront(c){return clamp(c.balance/100-(backBay(c)?c.placement===1?.08:.14:0),.2,.8)}
+function hoodLabel(){$('hood').textContent=(hood?'Close':'Open')+(backBay()?' rear hood':' hood')}
+function rearCenter(c){
+ let B=c.base/2
+ return c.placement===1?-.74*B:-B-(c.body===1?0:135)
+}
+function setFocus(b){transition();wideShop=false;$('stage').classList.toggle('focused',b);focusBay=b;$('focusBay').textContent=b?'Whole car':'Engine bay';if(b){yaw=backBay()?-1.04:1.02;pitch=backBay()?.82:.61;zoom=1}else cameraReset()}
 $('focusBay').onclick=()=>setFocus(!focusBay)
 function resetWorld(){centreRoad();clearDamage();px=40;pz=2.8;heading=camHeading=steering=yawRate=sideSpeed=roll=nod=heave=heaveV=wheelSpin=impact=0;reverse=false;obstacles=[]}
 function toggleHood(){
@@ -2817,20 +3512,21 @@ if(!garage||hangar)return
 if(!hood)setExploded(false)
 hood=!hood;$('focusBay').hidden=!hood
 if(!hood&&focusBay)setFocus(false)
-$('hood').textContent=hood?'Close hood':'Open hood'
+hoodLabel()
 }
 $('hood').onclick=toggleHood
-function switchGear(){if(flying||crashed)return;if(v>.5){msg('Stop before changing direction');return}reverse=!reverse;gear=0;shift=.15;if(carJets()){spool=on&&!roadRocket()?.26:0;throttle=reheat=0}}
+function switchGear(){if(dragRace||flying||crashed)return;if(v>.5){msg('Stop before changing direction');return}reverse=!reverse;gear=0;shift=.15;if(carJets()){spool=on&&!roadRocket()?.26:0;throttle=reheat=0}}
 $('reverse').onclick=switchGear
 $('cam').onclick=()=>setCamera(flying?(cam===3?0:3):(cam+1)%4)
 $('airChoice').onchange=()=>{
 cfg.plane=$('airChoice').selectedIndex
+if(heli()){hangar=true;proMode=false;on=true;mode('garageView');return}
 if(cfg.plane>=5){shipPreset();hangar=true;mode('garageView');return}
 if(cfg.plane>=2){set('jetCore',cfg.plane===4?0:cfg.plane-2);if(cfg.jetCore&&!cfg.jetBypass)set('jetBypass',1)}
 hangar=true
 mode(flying?'fly':!road&&!garage?'bench':'garageView')
 }
-$('strip').onclick=()=>{resetRun();px=-210;pz=150;msg('Runway 09')}
+$('strip').onclick=()=>{exitDrag();resetRun();px=-210;pz=150;msg('Runway 09')}
 // Keep physics live while the previous view dissolves into the next camera.
 let transitionAt=-1,transitionLength=0,hasFrame=false,wideShop=false
 let previousView=document.createElement('canvas')
@@ -2854,13 +3550,15 @@ ctx.drawImage(previousView,W*(1-scale)/2,H*(1-scale)/2,W*scale,H*scale)
 ctx.restore()
 }
 function mode(id,inspectJet=false){
+clearFinder()
+exitDrag()
 if(walker)endWalk()
 boating=id==='boats';if(boating){hangar=false;on=true;atShop=false;proMode=false}
 if(moon&&flying&&id==='bench'){
 if(airborne||transfer||crashed)return
 parkedPad={x:px,z:pz,fuel:fuelLeft,goal}
 }
-if(id!=='fly'&&id!=='garageView'&&id!=='bench'||cfg.plane<5||!hangar&&id!=='fly')moon=false
+if(id!=='fly'&&id!=='garageView'&&id!=='bench'||(cfg.plane<5||heli())||!hangar&&id!=='fly')moon=false
 if(!moon)parkedPad=null
 document.body?.classList.toggle('lunar',moon)
 $('drive').textContent=moon?'Rovers':'Free roam'
@@ -2900,13 +3598,13 @@ const scale=min(1,travel/max(1,excursion))
 return [c.height+lift,nod*scale,roll*scale]
 }
 function integrateCar(dt,c,grip,normal,steer,brake){
-let dir=reverse?-1:1,L=c.base/1000,stiff=c.spring*4000*(1+c.rearSpring/200)/gross(),damp=4000*c.damper/gross()
+if(dragRace)steer=0;let dir=reverse?-1:1,L=c.base/1000,stiff=c.spring*4000*(1+c.rearSpring/200)/gross(),damp=4000*c.damper/gross()
 let maxG=max(.1,grip*normal*(c.tire===4?.67:1)*Math.sqrt(max(.08,1-((carJets()?acceleration-jetForce/gross():acceleration)/max(1,normal*grip))**2)))
 let travel=min(c.lockAngle*Math.PI/180,Math.atan(13*L/(v*v+1))+.016)
 steering+=(steer*travel-steering)*(1-Math.exp(-dt*8*c.steerRate*.01))
 let wanted=dir*v*Math.tan(steering)/L,lat=clamp(wanted*v*dir,-maxG,maxG)
 let actual=v>.1?dir*lat/v:0
-if(carJets()&&v>.1){
+if(!dragRace&&carJets()&&v>.1){
 let offset=podOffset(true)/1000
 actual-=dir*clamp(offset*jetForce/(gross()*L)*.032,-.29,.29)*clamp(v/8)
 }
@@ -2923,7 +3621,7 @@ resolveHits(dt)
 
 
 off=min(distGrid(px),distGrid(pz))>6&&!runway(px,pz)
-let bump=(off?.043:.004)*(sin(pos*1.73)+sin(pos*.43))+(min(distGrid(px),distGrid(pz))>5.9&&min(distGrid(px),distGrid(pz))<6.4?.045:0)
+let bump=(off?.043:.004)*(sin(pos*1.73)+sin(pos*.43))+(!dragRace&&min(distGrid(px),distGrid(pz))>5.9&&min(distGrid(px),distGrid(pz))<6.4?.045:0)
 bump*=clamp(v/2)
 heaveV+=((bump-heave)*stiff-damp*heaveV)*dt;heave+=heaveV*dt
 roll+=(-lat*(c.cg/1000)/(stiff*(c.track/2000)**2*(1+c.arb*.016))-roll)*dt*7
@@ -3025,9 +3723,55 @@ for(let k=0;k<7;k++)loft([plume(k),plume(k+1)],reheat>.2?colors[k]:0x1719eff,20)
 }
 shiftPart(start,-1360,0,0)
 }
+// Each profile has its own greenhouse, side intake, fascia and rear lighting.
+function aeroTrim(s,B,F,T,U,A,D,K,style){
+ let z=s*(U+35),carbon=0x18222c,lit=0x1edffff,stop=held('brake')?0x1ff9772:0x1ff233c
+ let layer=0;let panel=(x1,y1,x2,y2,x3,y3,x4,y4,color)=>{let plane=z+s*layer;layer+=3;face(color,[x1,y1,plane],[x2,y2,plane],[x3,y3,plane],[x4,y4,plane])}
+ let tail=(u,y,t,h,color)=>block(T-17,y,s*u,28,h,t,color)
+ let front=(u,y,t,h,color)=>block(F+10,y,s*u,28,h,t,color)
+ let a=B-462
+ if(style===0){
+  panel(-a,168,-a,687,-a+355,574,204,152,carbon)
+  panel(-a,168,204,152,680,235,-405,98,A)
+  for(let j=0;j<4;j++)panel(-a+40+j*64,264,-a+56+j*64,294,-a+112+j*64,539,-a+88+j*64,527,0x45535b)
+  tail(410,552,794,139,K);tail(413,592,782,27,stop);tail(625,528,339,18,stop)
+  front(570,360,388,285,K)
+  for(let j=0;j<3;j++)front(592-j*15,497-j*39,335-j*41,13,lit)
+ }else if(style===1){
+  panel(-a,116,-a+365,652,11,670,-a+247,200,K)
+  panel(-a,96,-a+299,722,-a+365,652,-a+182,143,A)
+  tail(534,562,510,174,K)
+  for(let j=0;j<2;j++){
+   cyl(0,T-36,569,s*(408+j*212),77,31,stop,20)
+   cyl(0,T-54,569,s*(408+j*212),48,12,D,18)
+  }
+  front(554,360,367,297,K)
+  for(let j=0;j<2;j++)cyl(0,F+30,464,s*(491+j*142),55,31,lit,18)
+  if(!backBay())for(let j=0;j<6;j++)block(-B-195+j*118,828+j*6,s*458,70,36,574,carbon)
+ }else{
+  panel(-a,151,-a,663,694,222,738,120,K)
+  panel(-a+43,234,-a+46,411,392,206,578,155,A)
+  tail(410,570,805,148,K)
+  for(let j=0;j<7;j++)tail(257+78*j,573,35,65+j*9,stop)
+  front(583,359,354,314,K);front(575,496,389,26,lit);front(739,395,30,213,lit)
+  for(let j=0;j<4;j++)block(B+200+j*96,804-j*21,s*582,49,21,203,K)
+ }
+ block(0,43,s*(U+5),2*B-780,58,117,carbon)
+ block(T+75,95,s*643,305,120,303,carbon)
+ for(let j=0;j<3;j++)block(T+66,83,s*(140+j*145),359,146,24,K)
+}
+
+
 function vehicle(){
 const sedan=cfg.body===3,wagon=cfg.body===4,pickup=cfg.body===5,fourDoor=sedan||wagon
-let c=cfg,B=c.base/2,F=B+870,T=-B-(c.body===1?550:890),A=paints[c.bodyColor],D=0x19212a,G=[0x345366,0x28313a,0x735646,0x10191e][c.tint],M=0xc2d2db,K=0x11161e,U=883+c.kit,R=c.radius,[base,bodyPitch,bodyRoll]=suspensionPose(c),top=830,roof=[1210,1370,1210,1340,1435,1460][c.body],st=c.stripe===1?D:0xeeeeee
+let c=cfg,B=c.base/2,F=B+870,T=-B-(c.body===1?550:890),A=paints[c.bodyColor],D=0x19212a,G=[0x345366,0x28313a,0x735646,0x10191e][c.tint],M=0xc2d2db,K=0x11161e,U=883+c.kit,R=c.radius,[base,bodyPitch,bodyRoll]=suspensionPose(c),top=830,roof=[1210,1370,1210,1340,1435,1460,1045,1120,1010][c.body],st=c.stripe===1?D:0xeeeeee
+let style=c.body-6,exotic=style>=0;if(exotic)U+=46
+const back=backBay(),cut=-B*(c.placement===1?.37:.56),lid=[],hingeY=c.body===2||pickup?800:roof
+function collect(first){if(back)lid.push(...mesh.splice(first))}
+function raised(x,y,z){
+ let dx=x-cut,dy=y-hingeY
+ return [cut+dx*cos(opening)+dy*sin(opening),hingeY+dy*cos(opening)-dx*sin(opening),z]
+}
 tilt(0)
 function quad(color,a,b,d,e){face(color,a,b,d,e)}
 function skin(color,p,q){for(let i=0;i<p.length-1;i++)quad(color,p[i],q[i],q[i+1],p[i+1])}
@@ -3038,7 +3782,7 @@ function panel(x,width,y,bottom,s){
  return [[x,bottom,s*(width-34)],[x,bottom+30,s*width],[x,bottom+.38*t,s*(width+11)],[x,bottom+.72*t,s*(width+16)],[x,n,s*(width+12)],[x,y-32,s*(width-38)],[x,y,s*(width-110)]]
 }
 block(0,48,0,F-T-240,86,1360,D)
-block(0,370,0,2*B-2*R-60,620,1630,A)
+if(back){let end=B-R-30;block((cut+end)/2,370,0,end-cut,620,1630,A)}else block(0,370,0,2*B-2*R-60,620,1630,A)
 let part=mesh.length
 for(let s of [-1,1]){
 let stations=[[T,U-100,747,80],[T+150,U-30,803,30]]
@@ -3067,46 +3811,67 @@ shiftPart(part,0,0,s*640);part=mesh.length
 let rear=c.body===1?T+140:wagon?T+62:pickup?-B*.56:sedan?-B-92:-B-155
 let rx=c.body===1?T+330:wagon?T+236:pickup?rear+52:sedan?-B*.72:-B*.6
 let fx=pickup?B*.19:fourDoor?B*.105:34,nose=B*.56
+if(exotic){
+ rear=[-B-290,-B-75,-B-215][style]
+ rx=[-B*.45,-B*.69,-B*.32][style]
+ fx=[B*.13,-B*.04,B*.22][style]
+}
+if(back){
+ if(pickup){rear=cut;rx=cut+52}
+ else if(!wagon&&c.body!==1)rx=cut
+}
 let a=[rear,799,s*760],b=[rx,roof-40,s*627],d=[fx,roof-40,s*627],e=[nose,810,s*769]
 if(c.body!==2){
 quad(G,a,b,d,e)
+let roofStart=back&&!pickup?cut:rx
 if(graphics){
  let roofAt=(x,t)=>[x,roof-40*t*t,s*627*t]
- for(let j=0;j<8;j++){let t=j/8,u=(j+1)/8;quad(A,roofAt(rx,t),roofAt(fx,t),roofAt(fx,u),roofAt(rx,u))}
-}else quad(A,b,d,[fx,roof,0],[rx,roof,0])
+ for(let j=0;j<8;j++){let t=j/8,u=(j+1)/8;quad(A,roofAt(roofStart,t),roofAt(fx,t),roofAt(fx,u),roofAt(roofStart,u))}
+}else quad(A,[roofStart,roof-40,s*627],d,[fx,roof,0],[roofStart,roof,0])
+let glass=mesh.length
+if(back&&rx<cut)for(let j=0;j<8;j++){
+ let edge=(x,t)=>[x,roof-40*t*t,s*627*t],t=j/8,u=t+.125
+ quad(A,edge(rx,t),edge(cut,t),edge(cut,u),edge(rx,u))
+}
 if(graphics){
  let bottom=t=>[rear-28*(1-t*t),799,s*760*t],top=t=>[rx,roof-40*t*t,s*627*t]
  for(let j=0;j<8;j++){let t=j/8,u=(j+1)/8;quad(G,bottom(u),bottom(t),top(t),top(u))}
 }else quad(G,a,[rear,799,0],[rx,roof,0],b)
+if(!pickup)collect(glass)
 if(wagon){
+let rails=mesh.length
 let rail=fx-rx-165
 block((rx+fx)/2,roof+39,s*501,rail,29,42,M)
 for(let x of [rx+147,fx-147])block(x,roof+3,s*501,99,65,46,D)
+collect(rails)
 quad(A,[-B-53,803,s*772],[-B-4,roof-38,s*637],[-B+77,roof-38,s*637],[-B+31,803,s*772])
 }
 let mid=fourDoor?-B*.19:pickup?rx+117:rx*.55;quad(D,[mid-41,804,s*762],[mid-26,roof-36,s*631],[mid+26,roof-36,s*631],[mid+41,804,s*762])
 quad(A,a,b,[rx+85,roof-42,s*634],[rear+180,801,s*766])
 quad(M,a,e,[nose,793,s*772],[rear,786,s*763])
-}else{block(-420,902,s*375,185,325,467,D);block(-460,1100,s*375,119,141,243,black)}
+}else{block(back?cut+124:-420,902,s*375,185,325,467,D);block(back?cut+84:-460,1100,s*375,119,141,243,black)}
 if(graphics){
  let bottom=t=>[nose+28*(1-t*t),810,s*769*t],top=t=>[fx,roof-40*t*t,s*627*t]
  for(let j=0;j<12;j++){let t=j/12,u=(j+1)/12;quad(G,bottom(u),top(u),top(t),bottom(t))}
 }else quad(G,e,d,[fx,roof,0],[nose,810,0])
 quad(A,e,d,[fx+72,roof-54,s*604],[nose+62,805,s*735])
 shiftPart(part,-120,875,0);part=mesh.length
+if(exotic)aeroTrim(s,B,F,T,U,A,D,K,style);else{
 block(F-77,474,s*538,168,118,406,K)
 block(F+10,498,s*538,12,33,376,0x1e5faff)
 block(F+10,449,s*565,14,16,277,0x1ffaf43)
+}
 shiftPart(part,1150,240,s*225);part=mesh.length
-block(T+21,560,s*520,68,152,452,K)
+if(!exotic){block(T+21,560,s*520,68,152,452,K)
 for(let j=0;j<3;j++)block(T-18,560,s*(392+j*129),17,103,82,held('brake')?0x1ffba70:0x1ff3021)
+}
 block(T+90,76,s*709,200,79,129,D)
 shiftPart(part,-1150,240,s*225);part=mesh.length
 }
 block(T+128,365,0,250,614,(U-106)*2,A)
 block(T+33,145,0,92,186,1520,D)
 block(T-8,385,0,14,118,400,M)
-if(pickup){
+if(!back&&pickup){
 let cab=-B*.56,len=cab-T,x=(T+cab)/2
 block(x,391,0,len,50,1510,D)
 for(let j=-6;j<=6;j++)block(x,423,j*99,len-108,16,33,slate)
@@ -3121,21 +3886,39 @@ block(-B,658,s*607,799,18,226,slate)
 block(x,625,s*690,len-78,433,15,D)
 }
 block(cab-11,1325,0,28,30,283,0x1ff3021)
-}else block(T+390,749,0,780,97,1529,A)
+}else if(!back)block(T+390,749,0,780,97,1529,A)
 shiftPart(part,-580,0,0);part=mesh.length
 block(F-109,309,0,214,497,1480,A)
 block(F,262,0,50,257,895,D)
 for(let j=0;j<5;j++)block(F+27,158+j*49,0,11,9,844,slate)
 block(F-73+c.splitter/2,45,0,235+c.splitter,64,1600,K)
+if(exotic){
+ for(let s of [-1,1]){
+ block(F+45,116,s*600,193,52,429,K)
+ for(let k=0;k<3;k++)block(F+51,201+k*38,s*585,37,16,304,D)
+ }
+ block(F+53,49,0,239,32,1830,K)
+ if(style===2)block(F+40,286,0,91,286,90,A)
+}
 shiftPart(part,580,0,0);part=mesh.length
-if(pickup)block(0,773,0,B*1.1,60,1514,D);else block(0,773,0,B*1.28,60,1514,D)
+if(back){
+ let edge=B*.59
+ block((edge+cut)/2,773,0,edge-cut,60,1514,D)
+ block(cut+15,438,0,32,640,1510,K)
+}else if(pickup)block(0,773,0,B*1.1,60,1514,D);else block(0,773,0,B*1.28,60,1514,D)
+let spoiler=mesh.length
 if(wagon&&c.wing){for(let side of [-1,1])block(T+209,roof+c.wingRise/2,side*480,55,c.wingRise+25,38,D);
 block(T+151,roof+16+c.wingRise,0,c.wing===1?205:340,41,c.wing===1?1350:1520,D)
 if(c.wing===2)for(let side of [-1,1])block(T+130,roof+20+c.wingRise,side*756,342,93,21,D)
 }else if(c.wing){let y=(c.wing===1?850:1040)+c.wingRise
 for(let s of [-1,1]){block(T+165,(y+790)/2,s*495,81,y-776,28,D);if(c.wing===2)block(T+155,y,s*882,310,135,29,D)}
 block(T+155,y,0,279,39,c.wing===1?1590:1770,D)}
+collect(spoiler)
 shiftPart(part,-680,910,0);part=mesh.length
+if(!back&&exotic&&style===2)for(let s of [-1,1]){
+ let z=s*483
+ quad(D,[-B-195,806,z],[-B*.32,roof-22,z],[-B*.32,roof-22,z+s*68],[-B-195,806,z+s*94])
+}
 if(carJets()){
 for(let id of mounts())if(id)pod(id,A);else tailJet(T,B)
 part=mesh.length
@@ -3154,9 +3937,61 @@ if(graphics){
 }else quad(A,[x,y,-w],[x,y,w],[X,Y,V],[X,Y,-V])
 if(c.stripe)for(let s of [-1,1])quad(st,[x,y+(graphics?21:4),40*s],[x,y+(graphics?21:4),180*s],[X,Y+(graphics?21:4),180*s],[X,Y+(graphics?21:4),40*s])
 }
-if(opening>0)transform(hoodStart,(x,y,z)=>[hinge+(x-hinge)*cos(opening)-(y-805)*sin(opening),805+(x-hinge)*sin(opening)+(y-805)*cos(opening),z])
+if(!back&&opening>0)transform(hoodStart,(x,y,z)=>[hinge+(x-hinge)*cos(opening)-(y-805)*sin(opening),805+(x-hinge)*sin(opening)+(y-805)*cos(opening),z])
 shiftPart(hoodStart,860,1310,0)
-if(opening>.01||spread){
+if(back){
+ // Lift the glass, deck and spoiler around one transverse hinge.
+ let start=mesh.length
+ mesh.push(...lid)
+ let lip=pickup||c.body===2?cut:c.body===1?T+140:wagon?T+62:sedan?-B-92:exotic?[-B-290,-B-75,-B-215][style]:-B-155
+ block((lip+T)/2,758,0,lip-T,80,1530,A)
+ for(let s of [-1,1]){
+  block((lip+T)/2,721,s*621,lip-T,45,66,K)
+  if(c.stripe)block((lip+T)/2,801,s*110,lip-T,5,140,st)
+  if(lip-T>380){
+   let len=min(530,lip-T-115),x=lip-56-len/2
+   block(x,803,s*432,len,14,309,K)
+   for(let j=-3;j<=3;j++)block(x+j*len/7,816,s*432,len/16,15,281,D)
+  }
+ }
+ if(opening>0)transform(start,raised)
+ shiftPart(start,-860,1310,0)
+ if(opening>.01||spread){
+  let center=rearCenter(c),end=T+260,len=cut-end
+  block((end+cut)/2,187,0,len,48,1510,K)
+  block(T+238,699,0,39,98,1480,D)
+  for(let s of [-1,1]){
+   block((end+cut)/2,464,s*694,len,530,139,D)
+   block((end+cut)/2,742,s*706,len,32,205,slate)
+   cyl(1,-B,756,s*681,61,24,M,12)
+   cyl(1,-B,770,s*681,33,14,K,12)
+   block(center,532,s*566,min(865,len*.8),57,47,A)
+  }
+  // Telescoping supports follow the deck hinge.
+  if(!spread)for(let s of [-1,1]){
+   let z=s*613,x=cut-230,y=677
+   let flat=pickup||c.body===2,longRoof=wagon||c.body===1
+   let reach=flat||longRoof?535:min(535,(cut-lip)*.73)
+   let seat=flat?709:longRoof?roof-49:roof-49+(844-roof)*reach/(cut-lip)
+   let [X,Y]=raised(cut-reach,seat,z)
+   let dx=X-x,dy=Y-y,d=Math.hypot(dx,dy),i=mesh.length
+   cyl(0,d*.24,0,0,16,d*.48,D,10)
+   cyl(0,d*.74,0,0,9,d*.52,M,10)
+   transform(i,(u,v,w)=>[x+(u*dx-v*dy)/d,y+(u*dy+v*dx)/d,z+w])
+   cyl(2,x,y,z,22,41,M,10);cyl(2,X,Y,z,19,37,D,10)
+  }
+  let half=min(590,center-end,cut-center)-23
+  let space=max(center-half-end,cut-center-half)
+  if(space>220){
+   let x=center-half-end>cut-center-half?end+space*.5:cut-space*.5
+   let w=min(space-80,395)
+   block(x,391,0,w,319,1100,D)
+   for(let j=-14;j<=14;j++)block(x,557,j*36,w-36,14,14,slate)
+   for(let s of [-1,1])block(x+s*(w-20)/2,559,0,16,31,1090,M)
+  }
+  fittedMotor(-B,center-half-49,center+half+265)
+ }
+}else if(opening>.01||spread){
 block(B+115,212,0,F-hinge-70,48,1430,K)
 for(let s of [-1,1]){
 block(B+60,395,s*646,940,390,164,slate);cyl(1,B,603,s*614,85,50,A,16);cyl(1,B,639,s*614,40,28,M,12)
@@ -3166,12 +4001,21 @@ block(F-199,506,0,81,307,1150,D)
 for(let j=-13;j<=13;j++)block(F-199,665,j*40,70,8,19,steel)
 if(!jetCar()||bayJet())fittedMotor(B,hinge,F)
 }
+if(exotic&&!spread){
+ // Taper the nose beyond the front axle and keep the tire openings circular.
+ transform(0,(x,y,z)=>{
+ let u=clamp((x-B-350)/520),tail=clamp((-x-B-380)/510)
+ let noseDrop=[114,68,148][style]*u
+ let fall=clamp(y/445)
+ return [x+u*([97,55,122][style]-abs(z)*.1),y-fall*(noseDrop+tail*[13,48,0][style]),z*(1-u*[.06,.095,.045][style])]
+ })
+}
 transform(0,(x,y,z)=>[x,y+base+x*bodyPitch-z*bodyRoll,z])
 for(let s of [-1,1])for(let front of [-1,1]){
 let start=mesh.length,r=min(R-32,c.rimSize*12.7),hw=(c.width+(front<0?c.rearWidth:0))/2,finish=[M,slate,bronze,bright,0xe8b75e][c.rimColor],spokes=[5,12,16,6][c.rim]
 // A small loaded contact patch instead of balancing on a single polygon vertex.
-cyl(2,0,0,0,R,hw*2,0x171b20,48)
-if(graphics&&(!road||v<9)){
+cyl(2,0,0,0,R,hw*2,0x171b20,c.cpu?18:48)
+if(!c.cpu&&graphics&&(!road||v<9)){
  for(let j=0;j<48;j++){
  let a=j*tau/48-wheelSpin
  let at=(u,z,r=R+1.1)=>[r*cos(a+u),r*sin(a+u),hw*z]
@@ -3192,12 +4036,13 @@ let p=(t,l)=>[cos(t)*l,sin(t)*l,Z]
 quad(finish,p(a-.33,41),p(a+.33,41),p(b+w,r-5),p(b-w,r-5))
 }
 cyl(2,0,0,s*(hw+30),51,18,finish,12);cyl(2,0,0,s*(hw+41),25,8,K,10)
-if(c.visual)for(let j=0;j<5;j++){
+if(c.visual&&!c.cpu)for(let j=0;j<5;j++){
  let a=tau*j/5-wheelSpin
  cyl(2,34*cos(a),34*sin(a),s*(hw+40),7,10,bright,6)
 }
 
 shiftPart(rimPart,0,0,s*555)
+if(c.cpu)for(let i=rimPart;i<mesh.length;i++)for(let p of mesh[i].slice(4))if(p)p.axle=front*B*.001
 let a=front>0?steering:0
 transform(start,(x,y,z)=>[front*B+x*cos(a)-z*sin(a),max(0,R+y-min(7,R-r-10)),s*c.track/2+x*sin(a)+z*cos(a)+s*y*(c.camber+(front<0?c.rearCamber:0))*.017])
 shiftPart(start,0,0,s*1010)
@@ -3438,19 +4283,163 @@ function wallFinish(g){
  }
  b.putImageData(im,0,0);g.fillStyle=g.createPattern(tex,'repeat');g.fillRect(0,0,1800,900)
 }
-function standRoom(){
-let S=sin(yaw),C=cos(yaw),P=cos(clamp(pitch*.55,-.18,.68)),Q=sin(clamp(pitch*.55,-.18,.68)),lens=7800
-if(storedBay('stand',S,C,P,Q))return
-function project(x,y,z){
-let t=S*x+C*z,u=y-1180,f=min(W*.75,H*1.45)/(lens-P*t-Q*u)
-return [W*.5+(C*x-S*z)*f,H*.53+(Q*t-P*u)*f]
+// The stand and the room share a camera. Rays are expressed in model millimetres.
+let standArt,standBuffer,standPixels,standWords
+function roomTextures(){
+ if(standArt&&standArt.moon===moon)return standArt
+ const N=1280
+ function pixelsOf(c){
+  let data=c.getContext('2d').getImageData(0,0,c.width,c.height).data
+  return new Uint32Array(data.buffer)
+ }
+ function plane(draw){
+  const c=document.createElement('canvas');c.width=c.height=N
+  draw(c.getContext('2d'))
+  return pixelsOf(c)
+ }
+ let floor=plane(g=>{
+  g.fillStyle=moon?'#344254':'#34464a';g.fillRect(0,0,N,N)
+  for(let j=0;j<=N;j+=160){
+   g.fillStyle='#09182177';g.fillRect(j,0,2,N);g.fillRect(0,j,N,2)
+   g.fillStyle='#9fc7d025';g.fillRect(j+2,0,1,N);g.fillRect(0,j+2,N,1)
+  }
+  g.translate(640,640)
+  g.fillStyle='#0b171fc0';g.fillRect(-352,-198,704,396)
+  g.lineWidth=4;g.strokeStyle=moon?'#86e3ff':'#7cc6a8';g.strokeRect(-350,-196,700,392)
+  for(let s of [-1,1]){
+   g.fillStyle='#e6b65f'
+   for(let i=-7;i<=7;i++)g.fillRect(i*45-13,207*s-4,26,8)
+  }
+  g.save();g.scale(1.45,1)
+  let shade=g.createRadialGradient(0,0,4,0,0,123)
+  shade.addColorStop(0,'#010a10df');shade.addColorStop(.54,'#030b11a0');shade.addColorStop(1,'#030b1100')
+  g.fillStyle=shade;g.fillRect(-126,-126,252,252);g.restore()
+  let data=g.getImageData(0,0,N,N)
+  prepareMaps()
+  for(let i=0;i<N*N;i++){
+   let n=grainMap[i&262143]*.047+detailMap[((i%N&511)+((i/N&511)<<9))]*.065
+   for(let j=0;j<3;j++)data.data[i*4+j]+=n
+  }
+  g.putImageData(data,0,0)
+ })
+ let ceiling=plane(g=>{
+  g.fillStyle=moon?'#24354c':'#1e3036';g.fillRect(0,0,N,N)
+  for(let x=0;x<N;x+=16){
+   g.fillStyle='#0e1c23';g.fillRect(x,0,3,N)
+   g.fillStyle='#3c515b';g.fillRect(x+3,0,2,N)
+  }
+  for(let y=0;y<=N;y+=160){
+   g.fillStyle='#0b171e';g.fillRect(0,y-5,N,10)
+   g.fillStyle='#5b7379';g.fillRect(0,y-5,N,2)
+  }
+  for(let x of [82,1198]){
+   g.fillStyle='#0e1c23';g.fillRect(x-31,0,62,N)
+   for(let y=0;y<N;y+=30){
+    g.fillStyle='#506471';g.fillRect(x-26,y,52,27)
+    g.fillStyle='#75888f';g.fillRect(x-26,y,52,3)
+   }
+  }
+  for(let x of [320,960])for(let y of [140,460,780,1100]){
+   g.fillStyle='#0e1a21';g.fillRect(x-56,y-47,112,94)
+   for(let j=-4;j<=4;j++){g.fillStyle='#41525b';g.fillRect(x-48,y+j*9,96,4)}
+  }
+  for(let x of [182,480,800,1098])for(let y of [160,480,800,1120]){
+   let glow=g.createRadialGradient(x,y,0,x,y,185)
+   glow.addColorStop(0,'#c1f5ff5e');glow.addColorStop(1,'#9de5ff00')
+   g.fillStyle=glow;g.fillRect(x-185,y-185,370,370)
+  }
+ })
+ // A suspended layer gives the rafters and hanging lights real parallax.
+ let beams=plane(g=>{
+  for(let x of [30,320,640,960,1250]){
+   g.fillStyle='#07151d';g.fillRect(x-13,0,26,N)
+   g.fillStyle='#41535d';g.fillRect(x-11,0,22,N)
+   g.fillStyle='#21343c';g.fillRect(x-8,0,17,N)
+  }
+  for(let y=0;y<=N;y+=320){
+   g.fillStyle='#09161d';g.fillRect(0,y-16,N,32)
+   g.fillStyle='#40545c';g.fillRect(0,y-13,N,25)
+   g.fillStyle='#17252b';g.fillRect(0,y-8,N,18)
+   for(let x of [30,320,640,960,1250]){
+    g.fillStyle='#2b3f49';g.fillRect(x-21,y-21,42,42)
+    for(let s of [-1,1])for(let t of [-1,1]){g.fillStyle='#789193';g.fillRect(x+s*14-2,y+t*14-2,4,4)}
+   }
+  }
+  for(let x of [182,480,800,1098]){
+   g.fillStyle='#0d1e28';g.fillRect(x-3,0,6,N)
+   for(let y of [160,480,800,1120]){
+    g.fillStyle='#05111a';g.fillRect(x-21,y-116,42,232)
+    g.fillStyle='#82979d';g.fillRect(x-18,y-112,36,224)
+    g.fillStyle='#1b383f';g.fillRect(x-15,y-110,30,220)
+    g.shadowBlur=18;g.shadowColor='#abfaff';g.fillStyle='#e4ffff'
+    for(let s of [-1,1])g.fillRect(x+s*7-4,y-103,8,206)
+    g.shadowBlur=0
+   }
+  }
+ })
+ return standArt={moon,N,floor,ceiling,beams,walls:[0,1,2,3].map(i=>pixelsOf(bayWall(i)))}
 }
-let ground=(x,z)=>project(x,0,z)
-box(0,0,W,H,grad(0,0,0,H,'#0b151a','#4b625d','#11221e'))
-groundMaterial(true,S*P*7.8,C*P*7.8,-S,-C,1.18+Q*7.8,H*.53,min(W*.75,H*1.45),P,Q)
-drawBay(project,ground,S,C,P,Q,lens,1)
-box(0,0,W,H,'#02100d4d');storeBay()
+function standRoom(S,C,P,Q,lens,pivot,cx,cy,fx,fy){
+ if(storedBay('stand',S,C,P,Q,lens,pivot,cx,cy,fx,fy))return
+ let {N,floor,ceiling,beams,walls}=roomTextures()
+ let scale=min(graphics===2?1.6:graphics?1.14:.82,(graphics===2?2000:1340)/W)
+ let width=max(1,round(W*scale)),height=max(1,round(H*scale))
+ if(!standBuffer)standBuffer=document.createElement('canvas')
+ let g=standBuffer.getContext('2d')
+ if(!standPixels||standBuffer.width!==width||standBuffer.height!==height){
+  standBuffer.width=width;standBuffer.height=height
+  standPixels=g.createImageData(width,height);standWords=new Uint32Array(standPixels.data.buffer)
+ }
+ const R=5600,base=-1000,roof=4600,rail=4020
+ const X=S*P*lens,Y=pivot+Q*lens,Z=C*P*lens
+ const du=W/(fx*width),dx=C*du,dz=-S*du
+ for(let j=0,i=0;j<height;j++){
+  let u=(.5*W/width-cx)/fx,v=((j+.5)*H/height-cy)/fy,t=Q*v-P
+  let a=C*u+S*t,b=-P*v-Q,c=C*t-S*u
+  // When inspecting from below the feet, the floor cuts away at the camera.
+  let ty=b>0?(roof-Y)/b:b<0&&Y>base?(base-Y)/b:Infinity
+  let tb=b>0?(rail-Y)/b:Infinity
+  for(let n=0;n<width;n++,i++,a+=dx,c+=dz){
+   let tx=a===0?Infinity:((a>0?R:-R)-X)/a
+   let tz=c===0?Infinity:((c>0?R:-R)-Z)/c
+   let side=tx<tz?tx:tz,col=0
+   if(tb<side){
+    let x=clamp((X+a*tb+R)*N/(2*R)|0,0,N-1),z=clamp((Z+c*tb+R)*N/(2*R)|0,0,N-1)
+    col=beams[x+z*N]
+   }
+   if(!col){
+    if(ty<side){
+     let x=clamp((X+a*ty+R)*N/(2*R)|0,0,N-1),z=clamp((Z+c*ty+R)*N/(2*R)|0,0,N-1)
+     col=(b>0?ceiling:floor)[x+z*N]
+    }else{
+     let y=Y+b*side
+     let wall=tx<tz?(a<0?1:3):(c<0?0:2)
+     let s=tx<tz?(a<0?-1:1)*(Z+c*side):(c<0?1:-1)*(X+a*side)
+     let x=clamp((s+R)*1800/(2*R)|0,0,1799),row=clamp((roof-y)*900/(roof-base)|0,0,899)
+     col=y<base?0xff1c1410:walls[wall][x+row*1800]
+    }
+   }
+   standWords[i]=col
+  }
+ }
+ g.putImageData(standPixels,0,0)
+ ctx.drawImage(standBuffer,0,0,W,H)
+ box(0,0,W,H,'#01101c25')
+ storeBay()
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 let graphics=1
 try{let value=localStorage.getItem('gla.detail');if(['0','1','2'].includes(value))graphics=+value}catch{}
 $('graphics').value=graphics
@@ -3676,14 +4665,37 @@ function sceneryDepth(scene,tri,ww,hh,k,ox,oy,scale,lens=0){
   }
  }
 }
+// Parked vehicles use the same body, wheels and trim as the garage.
+// Cache one local mesh per build, then project it into the player's depth buffer.
+function projectRivals(view,lens,lists){
+ for(let car of dragRace.cars){
+  let distance=car.metres(dragRace.time),x=dragStart+distance,z=car.lane
+  let [depth,lateral]=view.project(x,z,.75)
+  if(depth< -3||depth>490||abs(lateral)>(depth+3)*W*.5/view.f+3)continue
+  if(!car.model)car.model=parked({...car.build,cpu:true},false,car.name,0,0,0)
+  let c=car.build,angle=distance*1000/c.radius,C=cos(angle),S=sin(angle),hub=(c.radius-7)*.001
+  for(let p of car.model.verts){
+   let u=p[0],v=p[1]
+   if(p.axle!==undefined){
+    let a=u-p.axle,b=v-hub
+    u=p.axle+C*a+S*b;v=hub+C*b-S*a
+   }
+   let [d,right,down]=view.project(x+u,z+p[2],v)
+   p[6]=d
+   if(d<.12)continue
+   p[3]=right*lens/d;p[4]=down*lens/d;p[5]=lens*(lens*.001/d-1)
+  }
+  lists.push(car.model.mesh)
+ }
+}
 function render3(cx,cy,w,h,mini=false,camView=null){
 let isCar=garage||road
-if(isCar){sceneKey='';mesh=[];if(boating)powerboat();else{if(flying||inHangar())airframe();else vehicle();crumple();}if(camView?.surface)parkedRovers(camView);fixed=mesh;mesh=[]}else if(jet()){sceneKey='';mesh=[];turbineModel();fixed=mesh;mesh=[]}else{
+if(camView?.rivalsOnly){fixed=[];mesh=[];sceneKey=""}else if(isCar){sceneKey='';mesh=[];if(boating)powerboat();else{if(flying||inHangar())airframe();else vehicle();crumple();}if(camView?.surface)parkedRovers(camView);fixed=mesh;mesh=[]}else if(jet()){sceneKey='';mesh=[];turbineModel();fixed=mesh;mesh=[]}else{
 
 let key=[cfg.layout,cfg.blockMat,spread,cfg.rotorCC,cfg.fin,cfg.bore,cfg.stroke,cfg.cr,cfg.charger,cfg.diameter,cfg.swept,cfg.pulley,cfg.finish,exposed].join()
 if(key!==sceneKey){mesh=[];model(false);paintEngine(0);fixed=mesh;sceneKey=key}
 mesh=[];model(true);paintEngine(0)}
-const hasStand=!isCar&&!mini&&spread<.01,standStart=mesh.length
+const onStand=!isCar&&!mini,hasStand=onStand&&spread<.01
 if(hasStand)cradle()
 let scale=graphics===2?min(2,1900/w):graphics===1?min(1.22,1270/w):mini?1.32:isCar?min(1.4,1200/w):min(1.65,1520/w),ww=round(w*scale),hh=round(h*scale)
 if(ww<2||hh<2)return
@@ -3693,38 +4705,50 @@ colors.fill(0);depth.fill(-1e6)
 let az=cfg.lighting*Math.PI/180,lx=sin(az)*.76,lz=cos(az)*.76,gloss=cfg.gloss/100,paint=[0xe74420,0x3167ee,0xffba21,0x14b48c,0x9751e0,0x94a4b8,0x212834,0x2ceb60][cfg.paint]
 let ya=road?(reverse?Math.PI/2:-Math.PI/2)+heading-camHeading+(camView?.look||0):yaw,pi=road?(camView?.elevation||0):pitch
 let C=cos(ya),S=sin(ya),P=cos(pi),Q=sin(pi),lens=camView?camView.dist*1000:inHangar()?jet()?27000:21500:jet()&&!isCar?3100:isCar?8500+spread*4200:2350+spread*750
+// A fixed orbit centre and field of view prevent the room from breathing
+// when a long engine turns from profile to end-on.
+let pivot=onStand?-290*(1-spread)*clamp(2-zoom):0
+let extent2=0
 let x0=1e5,y0=1e5,x1=-1e5,y1=-1e5
 for(let list of [fixed,mesh])for(let face of list)for(let j=4;j<8;j++){
 let p=face[j];if(!p)continue
-let y=p[1]-(camView?camView.eye*1000:isCar?730:0),z=S*p[0]+C*p[2],u=C*p[0]-S*p[2],v=Q*z-P*y,d=P*z+Q*y,f=lens/(lens-d)
+let y=p[1]-(camView?camView.eye*1000:isCar?730:pivot),z=S*p[0]+C*p[2],u=C*p[0]-S*p[2],v=Q*z-P*y,d=P*z+Q*y,f=lens/(lens-d)
 p[3]=u*f;p[4]=v*f;p[5]=d*f
 if(list===fixed&&!(rocket()&&inHangar()&&p[1]<0&&!spread)){x0=min(x0,p[3]);x1=max(x1,p[3]);y0=min(y0,p[4]);y1=max(y1,p[4])}
+if(onStand&&list===fixed)extent2=max(extent2,p[0]*p[0]+y*y+p[2]*p[2])
 }
-if(hasStand){
- let bottom=y1,left=x0,right=x1,top=y0
- for(let i=standStart;i<mesh.length;i++)for(let j=4;j<8;j++){
-  let p=mesh[i][j];if(!p)continue
-  bottom=max(bottom,p[4]);top=min(top,p[4]);left=min(left,p[3]);right=max(right,p[3])
- }
- // At higher zoom, pan toward the engine rather than the stand feet.
- let fit=clamp(2.4-zoom,0,1)
- y1+=(bottom-y1)*fit;y0+=(top-y0)*fit;x0+=(left-x0)*fit;x1+=(right-x1)*fit
-}
+
+
+
+
+
+
+
+
+
+
 // Frame the whole propeller sweep so the camera stays still as the blades spin.
 if(inHangar()&&!jet()){
 for(let i=0;i<48;i++){
 let x=2023+1750*spread,y=440+1060*cos(tau*i/48),z=1060*sin(tau*i/48)
-let t=S*x+C*z,f=lens/(lens-P*t-Q*y),u=(C*x-S*z)*f,v=(Q*t-P*y)*f
+if(heli()){x=(rotorR()*1000+15)*cos(tau*i/48);z=(rotorR()*1000+15)*sin(tau*i/48);y=1870+1170*spread+30};let t=S*x+C*z,f=lens/(lens-P*t-Q*y),u=(C*x-S*z)*f,v=(Q*t-P*y)*f
 x0=min(x0,u);x1=max(x1,u);y0=min(y0,v);y1=max(y1,v)
 }}
 let k=min(ww/(x1-x0),hh/(y1-y0))*(mini?.92:zoom*.94*(garage?(wideShop?.51:.82):hasStand?.96:.83)),ox=(ww-(x1+x0)*k)/2,oy=(hh-(y1+y0)*k)/2
+if(onStand){
+ let extent=max(Math.sqrt(extent2),(jet()?940:840)*(1-.40*clamp(zoom-1))*(1-.35*spread))
+ let fit=Math.sqrt(max(.1,1-(extent/lens)**2))
+ k=min(ww,hh)*.48*zoom*fit/extent
+ ox=ww*.5;oy=hh*.5
+ standRoom(S,C,P,Q,lens,pivot,cx,cy,k*lens*w/ww,k*lens*h/hh)
+}
 if(camView){
 k=scale*camView.f/lens
 ox=ww*.5
 oy=hh*.5+(camView.h-cy)*scale
 }
 if(focusBay&&garage){
-let target=cfg.base/2+112,at=-100,d=P*S*target+Q*at,mult=lens/(lens-d)
+let target=backBay()?rearCenter(cfg):cfg.base/2+112,at=-100,d=P*S*target+Q*at,mult=lens/(lens-d)
 k=min(ww/2650,hh/1750)*zoom;ox=ww/2-C*target*mult*k;oy=hh/2-(Q*S*target-P*at)*mult*k
 }
 beginSurface();let surface=0
@@ -3748,7 +4772,10 @@ if(cfg.panelMat===2&&surface===1)add=add*.3+(y%3===0?7:0);tone=0xff000000|(min(2
 for(;l<r;l++,i++,z+=slope)if(z>depth[i]){depth[i]=z;colors[i]=tone;if(matPass)normalMap[i]=normalWord}
 }}
 sceneryDepth(camView?.scenery,tri,ww,hh,k,ox,oy,scale,lens)
-for(let list of [fixed,mesh])for(let face of list){
+let lists=[fixed,mesh]
+if(dragRace&&camView?.project)projectRivals(camView,lens,lists)
+for(let list of lists)for(let face of list){
+if(dragRace&&list!==fixed&&list!==mesh&&(face[4][6]<.12||face[5][6]<.12||face[6][6]<.12||face[7]&&face[7][6]<.12))continue
 let [c,x,y,z,a,b,d,e]=face,u=C*x-S*z,v=P*y-Q*(S*x+C*z),f=P*(S*x+C*z)+Q*y
 if(f<-.29&&!isCar)continue;if(isCar&&f<0){f=-f;u=-u;v=-v}
 if(c===red||c===0xfb5b2d)c=paint
@@ -3817,7 +4844,7 @@ ctx.lineTo(...groundPoint(x+dx*cos(angle)-dz*sin(angle),z+dz*cos(angle)+dx*sin(a
 }
 ctx.closePath();ctx.fillStyle='rgba(5,11,19,'+strength+')';ctx.fill()
 }
-if(inHangar()&&rocket()){for(let i=0;i<12;i++)shade(0,0,1710-i*80,1850-i*85,.11)}else if(inHangar()){
+if(inHangar()&&rocket()){for(let i=0;i<12;i++)shade(0,0,1710-i*80,1850-i*85,.11)}else if(inHangar()&&heli()){for(let i=0;i<12;i++)shade(0,0,2370-i*98,1260-i*52,.08)}else if(inHangar()){
 for(let i=0;i<15;i++){shade(-490,0,(jet()?5350:3940)-i*120,1190-i*55,.066);shade(0,0,860-i*36,(jet()?jetSpan()*1000:cfg.plane?4150:5350)+spread*1520-i*90,.04)}
 }else{
 for(let i=0;i<18;i++)shade(0,0,cfg.base*.5+1550-i*55,1640-i*47,.085)
@@ -3848,7 +4875,7 @@ let small=W<=710,cy=H*(wideShop?.68:lunarBay()?.53:.586)+(small?16:0)
 if(focusBay)render3(W/2,H/2,W,H);else render3(W/2,cy,W-18,H-(small?112:75))
 return}
 
-standRoom()
+
 let small=W<=710
 render3(W/2,H/2+(small?21:9),W-12,H-(small?147:109))
 box(0,H-40,W,40,'#06110fe0');txt('0',20,H-14,11);txt(jet()&&(rocket()||roadRocket())?'100% BURN':limit.toLocaleString()+' RPM',W-20,H-14,11,'#a9ff90','right')
@@ -3877,7 +4904,7 @@ txt(idle,0,H-3,10);txt('RPM',W/2,H-3,10,'#8b9aa7','center');txt(limit,W,H-3,10,'
 <script>
 let telemetry=false,tripFuel=0,tripTime=0,topSpeed=0,maxHP=0,frontShare=.52,driveForce=0,derate=0,logData=[],sampleAt=0,lastRead=-1
 function clearStats(){
-tripFuel=tripTime=topSpeed=maxHP=driveForce=derate=0;frontShare=cfg.balance/100;logData=[];sampleAt=clock;lastRead=-1
+tripFuel=tripTime=topSpeed=maxHP=driveForce=derate=0;frontShare=staticFront(cfg);logData=[];sampleAt=clock;lastRead=-1
 }
 function showStats(show){
 telemetry=show;$('builder').hidden=show;$('instruments').hidden=!show
@@ -3944,6 +4971,7 @@ $('unit2').textContent='Tank %';$('unit4').textContent='Tank';$('unit6').textCon
 labels.splice(1,4,'Burn','Propellant','Burn left','Flow');labels[13]='Prop. used';labels[16]='Mach'
 }}
 if(boating){$('unit8').textContent='Prop slip';labels.splice(9,3,'Loaded mass','Rudder','Slip');labels[16]='Buoy gates'}
+if(rotorcraft()){$('unit8').textContent='Main rotor';labels[16]='Main rotor'}
 $('traceUnit').textContent=jet()||hybrid()?'Thrust':'Boost'
 if(document.querySelectorAll){document.querySelectorAll('[data-meter]').forEach(el=>el.textContent=labels[+el.dataset.meter]);document.querySelectorAll('#statBody h3')[1].textContent=boating?'Marine':flying?'Flight':'Road & grip'}
 }
@@ -3951,7 +4979,7 @@ function updateStats(){
 if(!telemetry||lastRead>=0&&clock-lastRead<.065)return
 lastRead=clock
 let use=jet()?0:duty*throttle*(on&&!cut?1:0),hpCut=on&&outputT>0?derate:0
-let status=crashed?'Wrecked · R to repair':stall?'Stall':jet()&&reheat>.25?'Afterburner':flying?(stall?'Stall':alt>.1?'Airborne':'On ground'):!on?'Ignition off':cut?'Rev limiter active':use>1?'Injector flow limit':spin?'Wheelspin':off?'Reduced grip off road':shift>0?'Changing gears':heat>120?'High oil temperature':hpCut>.005?(cfg.fuel===3?'Low compression':'Knock protection'):throttle<.015?v>0?'Coasting':'Idle':'Running'
+let status=crashed?'Wrecked · R to repair':flying&&heli()?(stall?'Low lift':!airborne?'On ground':v<.5&&abs(climb)<.4?'Hover':'Airborne'):stall?'Stall':jet()&&reheat>.25?'Afterburner':flying?(stall?'Stall':alt>.1?'Airborne':'On ground'):!on?'Ignition off':cut?'Rev limiter active':use>1?'Injector flow limit':spin?'Wheelspin':off?'Reduced grip off road':shift>0?'Changing gears':heat>120?'High oil temperature':hpCut>.005?(cfg.fuel===3?'Low compression':'Knock protection'):throttle<.015?v>0?'Coasting':'Idle':'Running'
 $('runState').textContent=rocket()?shipPhase():status
 $('runState').style.color=spin||off||use>1||cut||hpCut>.005||heat>120?'#ffc675':'#72fc98'
 let time=Math.floor(tripTime),values=[
@@ -3959,7 +4987,7 @@ round(100*throttle)+'%',rotary()?round(rev/3)+' rpm':(rev*cfg.stroke/30000).toFi
 (acceleration*(reverse?-1:1)/9.81).toFixed(2)+' g',(v*yawRate*(reverse?-1:1)/9.81).toFixed(2)+' g',(driveForce/1000).toFixed(2)+' kN',round(frontShare*100)+'%',round(steering*180/Math.PI)+'°',mu.toFixed(2)+' μ',
 (pos/1000).toFixed(2)+' km',tripFuel.toFixed(3)+' L',round(topSpeed)+(flying?' kt':' km/h'),round(maxHP)+' hp',record?record.toFixed(2)+' s':'—',Math.floor(time/60)+':'+String(time%60).padStart(2,'0')]
 if(flying)values.splice(6,6,round(alt)+' m',climb.toFixed(1)+' m/s',round(bankAngle*180/Math.PI)+'°',round((heading*180/Math.PI+90+36000)%360)+'°',round(maxAlt)+' m',round(airMass())+' kg')
-if(flying)values[16]=round(min(rev,2750))+' rpm'
+if(flying)values[16]=round(heli()?rotorRPM():min(rev,2750))+' rpm'
 if(jet()){
 values.splice(1,5,round(rev)+' rpm',round(spool*100)+'%',round(reheat*100)+'%',round(jetFlow())+' L/h',thrust.toFixed(1)+' kN')
 values[15]=peakJet.toFixed(1)+' kN';if(!jetCar())values[16]=(mach()).toFixed(2)
@@ -4392,7 +5420,7 @@ let a=x+(pz-p.z)*scale,b=y-(px-p.x)*scale
 line(a,b,a+clamp(moonVZ*scale,-24,24),b-clamp(moonVX*scale,-24,24),'#fff4ba',2)
 circle(a,b,5,'#ffc661')
 txt(padLabel()+'  '+padRange().toFixed(1)+' m',x,y+55,11,p.c,'center')
-let state=crashed?'IMPACT · R TO RETRY':!airborne?touch?touch.points+' / 100   TOUCHDOWN':'ON SURFACE':transfer?'TRANSFER':moonAuto?'AUTO LAND':'MANUAL'
+let state=crashed?keyHint('IMPACT · R TO RETRY'):!airborne?touch?touch.points+' / 100   TOUCHDOWN':'ON SURFACE':transfer?'TRANSFER':moonAuto?'AUTO LAND':'MANUAL'
 let danger=airborne&&climb< -landingLimit()&&alt<12
 box(12,H-123,171,106,'#04121df0',9)
 txt(state,24,H-101,12,crashed?'#ff806f':'#83ffbb')
@@ -4454,8 +5482,9 @@ if(isSub()&&cam<2)dist+=2.8;if(isFireboat()&&cam<2)dist+=2;if(isRocketSub()&&cam
 if(flying&&!inside)eye=alt+1.15+(H*.60-h)*dist/f
 if(((vortex()||xCore())&&flying||landSonic())&&clock-sonicAt<.55)eye+=.22*sin(clock*77)*clamp(1-(clock-sonicAt)/.55)
 if(flying)eye+=impact*.16*sin(clock*87)
-if(walker){dist=0;eye=walkEye();h=H*(.5+walker.pitch);f=min(W*.73,H*1.13)}
+if(walker){dist=0;eye=walkEye();h=H*footHorizon(walker);f=min(W*.73,H*1.13)}
 if(rocket()&&flying&&!walker){dist=12.6;eye=alt+2.45;h=H*.48;f=min(W*.82,H*1.38)}
+if(dragRace&&!mirror&&cam===1&&!orbiting){dist=15;f=min(f,W*.69);eye=.54+H*.405*dist/f}
 let radius=dist,ct=1,st=0,focusY=.78
 if(orbiting){
 ct=cos(elevation);st=sin(elevation)
@@ -4574,7 +5603,12 @@ streetObjects(i,j,add)
 
 }
 airfields(slab,add)
-traffic(add,2)
+if(dragRace)for(let car of dragRace.cars){
+ let x=dragStart+car.metres(dragRace.time),z=car.lane
+ slab(x,z,car.build.base/2000+.8,1,'#05091766')
+ slab(x,z,car.build.base/2000+.67,.88,'#05091766')
+}
+if(!dragRace)traffic(add,2)
 
 
 
@@ -4589,6 +5623,36 @@ slab(x+k*1.15,z+s*9,.25,1.45,'#e9e8debd')
 slab(shopX,18,16,11.8,'#777f83')
 for(let j=-2;j<=2;j++)slab(shopX+j*6,10.4,.06,3.45,'#d1e1db')
 if(!mirror&&z0>coast-20)groundMaterial(false,x0,z0,C,S,eye,h,f,ct,st)
+if(dragRace){
+ const finish=dragStart+quarter
+ slab(dragStart+218,149,265,9,'#292e35')
+ for(let lane=0;lane<4;lane++){
+ let z=143+lane*4
+ for(let s of [-1,1])slab(dragStart+197,z+s*.81,210,.21,'#191d24')
+ }
+ for(let i=0;i<=4;i++)slab(dragStart+218,141+i*4,265,.068,i===0||i===4?'#e7bf58':'#e2edf0')
+ slab(dragStart+2.08,149,.17,8,'#fbfcf6')
+ for(let j=0;j<32;j++)for(let i=0;i<3;i++)slab(finish+1.5+.5*i,141.25+.5*j,.25,.25,(i+j)%2?'#11161f':'#f7f9fa')
+ for(let s of [-1,1]){
+ let z=149+s*8.85
+ for(let j=0;j<=42;j++){
+ let x=dragStart+j*10
+ if(abs(x-px)<180)cube(x,z,5,.29,0,.69,j%2?'#284139':'#cbd8d5','#526260','#dfe3e5')
+ }
+ for(let j=1;j<=4;j++){
+ let x=dragStart+quarter*j/4
+ cube(x,z,.38,.39,.7,2.7,'#172127','#182c28','#677876')
+ cube(x,z,.41,.41,3.4,.28,'#1df68b','#38fc90','#bcffca')
+ }
+ }
+}
+{let x=stripX(px),z=stripZ(pz);if(Math.hypot(px-x+210,pz-z+38)<750){
+// Helicopter apron beside the west threshold.
+for(let [r,color] of [[11,'#586572'],[9.8,'#dfecef'],[9.5,'#38444c']])slab(x-210,z-38,r,r,color)
+for(let s of [-1,1])slab(x-210+s*2.8,z-38,.65,4.8,'#fff5bb')
+slab(x-210,z-38,2.8,.64,'#fff5bb')
+for(let s of [-1,1])for(let t of [-1,1])slab(x-210+s*8.6,z-38+t*8.6,.46,.46,'#70ffc5')
+}}
 slab(shopX,13.56,13,.39,'#232f30')
 oceanSurface(x0,z0,C,S,eye,h,f,ct,st)
 function shopLogo(x,z,dx,dz,bottom,top){
@@ -4729,12 +5793,14 @@ else if(type===7){
 // Oncoming traffic faces -X. Draw only the visible side, with shared panel edges.
 let variant=abs(Number(id.split('/')[1])+Number(id.split('/')[0])*3)%5
 let body=['#839aa9','#e0ded5','#af3e32','#2b6289','#596774'][variant],shadow=['#536778','#aba99f','#702424','#1b425d','#344354'][variant]
+
 let front=x0<x,side=z0<z?-1:1
 let P=(u,v,w)=>project(x+u,z+w,v)
 let panel=(c,p,q,r,s)=>draw(c,[p,q,r,s])
 slab(x,z,2.06,.98,'#09141d66')
 slab(x,z,1.96,.85,'#0a1019a0')
 let sections=[[-2.04,.61,.76],[-1.83,.78,.86],[-1,.84,.88],[-.33,1.4,.712],[.74,1.39,.71],[1.45,.87,.87],[2.03,.81,.84]]
+
 let top=(i,s)=>{let [u,v,w]=sections[i];return P(u,v,w*s)}
 
 let end=front?0:6,X=sections[end][0],width=sections[end][2]
@@ -4747,6 +5813,12 @@ for(let i=0;i<6;i++){
 for(let k of front?[5,4,3,2,1,0]:[0,1,2,3,4,5]){
  panel(k===2||k===4?'#466578':body,top(k,-1),top(k,1),top(k+1,1),top(k+1,-1))
 }
+
+
+
+
+
+
 if(abs(z0-z)>.78){
  let s=side
  panel('#213447',top(2,s),top(3,s),top(4,s),top(5,s))
@@ -4762,6 +5834,16 @@ if(abs(x0-x)>2.03){
  band(-.64,.64,.165,.33,'#16202a')
  band(-.24,.24,.34,.435,'#e1e5e3');if(front)band(-.36,.36,.445,.564,'#142534')
  for(let s of [-1,1])band(.4*s,.74*s,front?.45:.56,front?.56:.72,front?'#fffce3':'#ff3933')
+
+
+
+
+
+
+
+
+
+
 }
 
 
@@ -4777,13 +5859,22 @@ if(type===5){wall(x-a+3,z-b,x+a-3,z-b,0,t-2,'#445464');cube(x,z,a+1,b+1,t,.8,'#a
 else{cube(x,z,9,9,t,5,'#28424d','#496575','#faf4e7');cube(x,z,9.5,9.5,t+5,1,'#d86134','#ac5633','#ff7941')}
 }else if(type===1){
 slab(x+3,z+3,a+1,b+1,'#29383b44')
-cube(x,z,a,b,0,t,'#c7bba2','#807f7d','#e0d1b7')
+let style=abs(round(x*7.51+z*13.82))%4
+let facade=['#c7bba2','#becfd4','#ad7159','#475762'][style]
+let sideTone=['#807f7d','#657e8e','#784839','#263a44'][style]
+cube(x,z,a,b,0,t,facade,sideTone,'#e0d1b7')
 let xx=x+(x0<x?-a:a),zz=z+(z0<z?-b:b)
 for(let y=1.3;y<t-1;y+=3.7){
 if(abs(x-x0)>a)wall(xx,z-b+1,xx,z+b-1,y,y+1.8,'#344e60')
 if(abs(z-z0)>b)wall(x-a+1,zz,x+a-1,zz,y,y+1.8,'#54758a')}
 if(d<155){
-for(let j=-9;j<10;j+=4){
+let band=['#305a50','#2b6586','#d58647','#5ed59c'][style]
+if(t>5){
+ if(abs(z-z0)>b)wall(x-a,zz,x+a,zz,3.65,4.4,band)
+ if(abs(x-x0)>a)wall(xx,z-b,xx,z+b,3.65,4.4,band)
+}
+
+for(let j=-min(a,b)+2;j<min(a,b)-1;j+=4){
 if(abs(x-x0)>a)wall(xx,z+j,xx,z+j+.33,0,t,'#a4a89e')
 if(abs(z-z0)>b)wall(x+j,zz,x+j+.33,zz,0,t,'#d9d6c4')}
 if(abs(z-z0)>b)wall(x-2,zz,x+2,zz,0,3.7,'#24343c')
@@ -4819,6 +5910,7 @@ let a=j*tau/3+clock*.66
 draw('#faf9eb',[project(x, z-1,40),project(x,z+1,41),project(x,z+19*cos(a),40+19*sin(a))])}}
 }
 ctx.globalAlpha=1
+if(dragRace&&(mirror||cam>=2))render3(W/2,H/2,W,H,true,{rivalsOnly:true,project,f,h,dist:1,eye,look:mirror?Math.PI:0})
 if(mirror)return
 if(rocket()&&flying&&!walker){if(inside)ctx.restore();return}
 if(walker){walker.scenery=scenery;return}
@@ -4842,7 +5934,8 @@ render3(W*.5,H*.60,min(W,f*(jet()?1.12:.92)),min(H*.77,f*.63),true,{f,dist,eye:e
 
 
 let cy=h+f*(eye-.46)/dist
-if(orbiting)render3(W/2,H/2,W,H,true,{scenery,f,dist:radius,eye:focusY,h,look,elevation})
+if(orbiting)render3(W/2,H/2,W,H,true,{project,scenery,f,dist:radius,eye:focusY,h,look,elevation})
+else if(dragRace)render3(W/2,H/2,W,H,true,{project,scenery,f,dist,eye,h})
 else render3(W/2,cy,min(W,1.02*f),min(H,1.02*f),true,{scenery,f,dist,eye,h})
 }
 if(damage&& !inside){
@@ -4893,6 +5986,7 @@ line(x,y,x+W*.22*cos(a),y+H*.47*sin(a),'#11171c',4)
 line(x+W*.12*cos(a),y+H*.33*sin(a),x+W*.26*cos(a),y+H*.58*sin(a),'#080e11',6)}}
 cabin();drawMirror()}}
 if(flying&&!inside){box(12,H-56, min(270,W*.6),46,'#061416e8',6);txt(round(alt)+' m AGL   '+climb.toFixed(1)+' m/s',23,H-37,13,'#80fbb3');txt(round(displaySpeed())+' kt   '+round(abs(bankAngle*180/Math.PI))+'° bank',23,H-18,13,'white')}
+if(dragRace){dragHUD();return}
 let mapLeft=!inside&&!flying,size=inside?min(110,W*.21,H*.245):min(122,W*.245,H*.31),left=mapLeft?12:W-size-12,mapTop=mapLeft?80:12
 ctx.save();box(left,mapTop,size,size,'#041409e5',9);ctx.beginPath();ctx.rect(left+4,mapTop+4,size-8,size-8);ctx.clip()
 ctx.translate(left+size/2,mapTop+size/2);ctx.rotate(-heading-Math.PI/2)
@@ -5153,7 +6247,7 @@ try{
 cfg={...cfg,...data};garage=!outside;road=outside;flying=outside&&plane;hangar=plane
 turbineBench=exploded=focusBay=false;opening=spread=attitude=bankAngle=0;mesh=[]
 opening=angle
-n=designs[cfg.layout][1];rows=cfg.layout<3||rotary()||radial()?1:2;liters=displacement()
+n=designs[cfg.layout][1];rows=bankCount();liters=displacement()
 if(rig){
 garage=road=false;hangar=plane;turbineBench=rig==='jet'
 if(jet())turbineModel()
@@ -5168,7 +6262,7 @@ let u=p[0]*.001,t=p[2]*.001
 L=max(L,abs(u));B=max(B,abs(t))
 p[0]=x+u*cos(a)-t*sin(a);p[1]*=.001;p[2]=z+u*sin(a)+t*cos(a)
 }
-let name=plane?['High-wing trainer','Sport monoplane','Swift J2','Vector T4','Vortex X1',...ships.map(s=>s.name)][cfg.plane]:['Fastback GT','Sport hatch','Roadster','Sport sedan','Touring wagon','Street pickup'][cfg.body]
+let name=plane?['High-wing trainer','Sport monoplane','Swift J2','Vector T4','Vortex X1',...ships.map(s=>s.name),"Scout H2","Utility H4"][cfg.plane]:['Fastback GT','Sport hatch','Roadster','Sport sedan','Touring wagon','Street pickup','Apex S · Wedge','Veloce GT · Berlinetta','Tempest R · Hypercar'][cfg.body]
 return {x,z,a,plane,label,name:rig?'Engine stand':name,data:cfg,mesh,verts,L,B,outside,angle,rig}
 }finally{[cfg,garage,road,flying,hangar,turbineBench,opening,spread,attitude,bankAngle,mesh,bankCos,bankSin,exploded,focusBay,n,rows,liters,fitCache]=restore}
 }
@@ -5187,13 +6281,14 @@ if(walker.driving)walker.driving.burn=0
 transition();on=walker.ignition
 if(garage&&!hangar){
 hood=!!walker.list[0].open;opening=hood?1.23:0
-$('hood').textContent=hood?'Close hood':'Open hood';$('focusBay').hidden=!hood
+hoodLabel();$('focusBay').hidden=!hood
 if(!hood&&focusBay)setFocus(false)
 if(hood&&exploded)setExploded(false,true)
 }
 walker=null;footUI(false)
 }
 function toggleWalk(){
+if(dragRace){msg('Exit the strip first');return}
 if(boating){msg('Select Free roam to return to land');return}
 if(walker?.driving)return leaveRover()
 if(walker)return endWalk()
@@ -5212,7 +6307,7 @@ let z=0,prev=0
 for(let i=0;i<=4;i++){
 let label=i?'Slot '+i:'Current',data
 try{data=i?slotBuild(label):cfg}catch{continue}
-if(!data||i&&data.vehicleKind==='boat'||moon&&i&&(!isAircraft(data)||data.plane<5))continue
+if(!data||i&&data.vehicleKind==='boat'||moon&&i&&(!isAircraft(data)||data.plane<5||data.plane>=8))continue
 let air=i?isAircraft(data):plane,r=air||i&&!data.vehicleKind?7:3.7
 if(i)z+=prev+r
 prev=r
@@ -5241,7 +6336,7 @@ Object.assign(walker,{x:-12.15,z:-4.5,a:0,pitch:-.34,keys:{}})
 }
 function visitBay(p){
 transition();let w=walker
-w.inside=true;w.x=p.plane?p.data.plane>=5?-8:-12:-5.5;w.z=p.z;w.a=0;w.pitch=p.plane?p.data.plane>=5?.11:-.045:-.16;w.keys={}
+w.inside=true;w.x=p.plane?p.data.plane>=5&&p.data.plane<8?-8:-12:-5.5;w.z=p.z;w.a=0;w.pitch=p.plane?p.data.plane>=5&&p.data.plane<8?.11:-.045:-.16;w.keys={}
 }
 const exitX=-6.5,streetLip=shopZ-6.5
 function crossDoor(){
@@ -5284,8 +6379,8 @@ row.append(find);row.append(drive);el.append(row)
 }}
 function roverHUD(w){
 let p=w.driving,speed=round(abs(p.speed)*3.6)
-$('board').textContent='Get out · X';$('board').hidden=false
-$('walkHood').hidden=true;$('roverCam').textContent=w.cab?'Chase · C':'Cab · C'
+$('board').textContent='Get out · X';$('board').hidden=false;hintTree($('board'))
+$('walkHood').hidden=true;$('roverCam').textContent=w.cab?'Chase · C':'Cab · C';hintTree($('roverCam'))
 let status=w.alert>clock?'Brake before getting out':w.hit>clock?'Contact':(p.speed<-.1?'R  ':p.speed>.1?'D  ':'P  ')+speed+' km/h'
 $('roverDash').textContent=status+'   /   '+round(p.trip)+' m'
 if(w.cab){
@@ -5336,6 +6431,7 @@ function fleetMenu(){
 $('walkHelp').hidden=moon
 let w=walker,el=$('bays')
 $('roverBoost').hidden=!w.driving?.rocket;$('roverStop').hidden=$('roverCam').hidden=!w.driving;$('footGuide').hidden=!!w.driving
+w.follow=0;$('footCam').hidden=!!w.driving;$('footCam').textContent=keyHint(followPilot?'First person · C':'Third person · C')
 $('place').textContent=w.inside?'Garage · '+(w.list.length-1)+' / 4 saved':'Free roam'
 el.innerHTML=''
 if(moon){
@@ -5343,9 +6439,9 @@ if(w.driving){
 $('place').textContent=w.driving.name+' · '+(w.driving.rocket?'Twin rocket':w.driving.index?'6×6':'4×4')
 el.innerHTML='<div id="roverDash"></div><canvas id="roverMap" width="600" height="348"></canvas><small>▲ ROVER &nbsp; □ ROCKET</small><p id="walkRange"></p><p>W and S drive forward and reverse. A and D steer. Hold Space to brake. Stop and press X to get out.</p><p>C changes camera. Drag to look around. R returns the rover to base.</p>'
 if(w.driving.rocket)el.innerHTML='<p style="color:#78eaff">Hold Shift or Boost to fire both rockets. Stop on a landing pad to refuel, or press R for a full tank at base.</p>'+el.innerHTML
-return}
+hintTree(el);return}
 $('place').textContent=w.inside?'Lunar garage':'Luna 01 · Surface'
-if(!w.inside){el.innerHTML='<p id="walkRange"></p><p>Press Space to jump. Follow the green lights at Base to tune your rocket, or press G to return to the garage.</p>';roverRows(el);return}
+if(!w.inside){el.innerHTML='<p id="walkRange"></p><p>Press Space to jump. Follow the green lights at Base to tune your rocket, or press G to return to the garage.</p>';hintTree(el);roverRows(el);return}
 }
 if(!w.inside){el.innerHTML='<p id="walkRange"></p><p>Walk through the open center bay at Green Line Auto to enter the garage.</p>';return}
 for(let p of w.list){
@@ -5359,7 +6455,7 @@ replacement.legacy=true
 w.list[w.list.indexOf(p)]=replacement
 visitBay(replacement);fleetMenu()
 })
-action('Find',()=>visitBay(p));action(moon?'Tune':p.plane?p.data.plane>=5?'Launch':'Fly':'Drive',()=>boardVehicle(p))
+action('Find',()=>visitBay(p));action(moon?'Tune':p.plane?p.data.plane>=5&&p.data.plane<8?'Launch':'Fly':'Drive',()=>boardVehicle(p))
 el.append(row)
 }
 if(moon){
@@ -5438,6 +6534,7 @@ if(moonJump===0)jumpRate=0
 }
 w.a+=((k.ArrowRight||0)-(k.ArrowLeft||0))*dt*2.1
 let u=(k.KeyW||k.ArrowUp||0)-(k.KeyS||k.ArrowDown||0),t=(k.KeyD||0)-(k.KeyA||0)
+w.stride=(w.stride||0)+((u||t?1:0)-(w.stride||0))*dt*13
 if(!u&&!t)return
 let d=dt*(k.ShiftLeft||k.ShiftRight?7:3.1)/Math.hypot(u,t)
 let x=w.x+d*(u*cos(w.a)-t*sin(w.a)),z=w.z+d*(u*sin(w.a)+t*cos(w.a))
@@ -5454,13 +6551,95 @@ let el=$('walk'+key)
 el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);walker.keys['Key'+key]=true}
 el.onlostpointercapture=()=>{if(walker)delete walker.keys['Key'+key]}
 }
-function walkEye(){if(walker.driving)return walker.cab?1.62:2.85+.04*Math.abs(walker.driving.speed);return 1.64+(moon&&!walker.inside?moonJump:0)+.026*sin(walker.bob)}
+let followPilot=true
+function switchFootCam(){
+ if(!walker||walker.driving)return
+ transition(280);followPilot=!followPilot;walker.pitch=followPilot?-.17:-.08
+ $('footCam').textContent=keyHint(followPilot?'First person · C':'Third person · C')
+}
+$('footCam').onclick=switchFootCam
+function onFootCamera(w){
+ w.follow=0
+ if(!followPilot||w.driving)return w
+ let A=cos(w.a),B=sin(w.a)
+ // Sweep from the player to the camera, stopping short of walls and vehicles.
+ for(let j=1;j<=21;j++){
+ let r=j*.2
+ if(blocked(w.x-r*A,w.z-r*B))break
+ w.follow=r
+ }
+ if(w.follow<2.6){w.follow=0;return w}
+ return {...w,x:w.x-w.follow*A,z:w.z-w.follow*B}
+}
+function footHorizon(w){return w.follow?.27+clamp(w.pitch+.17,-.17,.06):.5+w.pitch}
+function driverMesh(w){
+ let original=mesh,c=bankCos,s=bankSin
+ mesh=[];tilt(0)
+ let darkSuit=0x17202c,trim=0x30fa82,panel=0x35424d,white=0xdbe7e9,suit=moon?white:darkSuit
+ let walk=w.stride||0,phase=sin(w.bob),run=w.keys.ShiftLeft||w.keys.ShiftRight
+ let jump=moon&&!w.inside?moonJump:0,hip=906+walk*29*cos(w.bob*2)
+ // Local axes run forward, up and right. Joint positions are millimetres.
+ function oval(x,y,z,a,b,d,color){
+ let rows=[]
+ for(let j=0;j<=7;j++){
+ let t=(j/7-.5)*3.11,r=cos(t)
+ rows.push([x+a*sin(t),y,z,d*r,b*r])
+ }
+ loft(rows,color,12)
+ }
+ function bone(x,y,z,X,Y,Z,r,color){
+ let n=mesh.length,dx=X-x,dy=Y-y,dz=Z-z,len=Math.hypot(dx,dy,dz),a=Math.atan2(dz,dx),b=Math.asin(dy/len)
+ cyl(0,len/2,0,0,r,len,color,10)
+ transform(n,(u,v,t)=>{let f=u*cos(b)-v*sin(b);return [x+f*cos(a)-t*sin(a),y+u*sin(b)+v*cos(b),z+f*sin(a)+t*cos(a)]})
+ }
+ oval(0,hip,0,148,141,192,darkSuit)
+ for(let side of [-1,1]){
+ let z=side*108,g=phase*walk*side,raise=max(0,side*cos(w.bob))*walk*(run?216:137)
+ let ankle=g*(run?332:242),knee=ankle*.5+raise*.83+32
+ bone(0,hip,z,knee,486+raise*.38,z,99,suit)
+ oval(knee,494+raise*.38,z,95,107,100,panel)
+ bone(knee,479+raise*.38,z,ankle,111+raise,z,78,suit)
+ oval(ankle+51,77+raise,z,154,79,92,black)
+ block(ankle+50,25+raise,z,241,50,154,panel)
+ cyl(1,ankle,148+raise,z,84,36,trim,10)
+ let e=-g*176-34,h=-g*288+93
+ z=side*244
+ oval(0,hip+459,z,106,109,95,suit)
+ bone(0,hip+451,z,e,hip+191,side*291,82,suit)
+ oval(e,hip+191,side*291,78,85,82,panel)
+ bone(e,hip+191,side*291,h,hip-21+105*walk,side*289,68,suit)
+ oval(h,hip-44+105*walk,side*289,74,101,66,black)
+ cyl(1,e*.25,hip+389,side*265,92,42,trim,12)
+ }
+ loft([[ -161,hip+375,0,118,132],[-121,hip+307,0,205,237],[0,hip+305,0,242,268],[123,hip+320,0,187,239],[154,hip+364,0,78,134]],suit)
+ cyl(1,0,hip+68,0,161,83,black)
+ block(-137,hip+342,0,66,254,325,panel)
+ if(moon)block(-199,hip+324,0,135,396,367,white)
+ for(let i=-1;i<=1;i++)bone(moon?-270:-175,hip+298,i*64-24,moon?-270:-175,hip+404,i*64+23,18,trim)
+ cyl(1,0,hip+550,0,124,114,black)
+ oval(20,hip+728,0,192,198,173,white)
+ oval(92,hip+727,0,153,110,168,0x142538)
+ cyl(1,23,hip+646,0,170,36,trim)
+ block(-164,hip+737,0,25,58,136,darkSuit)
+ for(let side of [-1,1])cyl(2,15,hip+709,side*168,55,24,panel)
+ let verts=new Set()
+ for(let face of mesh)for(let p of face.slice(4))if(p)verts.add(p)
+ for(let p of verts){
+ let x=p[0]*.001,z=p[2]*.001
+ p[0]=w.x+cos(w.a)*x-sin(w.a)*z;p[2]=w.z+sin(w.a)*x+cos(w.a)*z;p[1]=jump+p[1]*.001
+ }
+ let actor={mesh,verts,a:w.a,data:cfg,actor:true}
+ mesh=original;bankCos=c;bankSin=s
+ return actor
+}
+
+function walkEye(){if(walker.driving)return walker.cab?1.62:2.85+.04*Math.abs(walker.driving.speed);if(walker.follow)return min(1.91,walker.follow*.47)+(moon&&!walker.inside?moonJump:0);return 1.64+(moon&&!walker.inside?moonJump:0)+.026*sin(walker.bob)}
 
 function drawWalking(){
 walker.scenery=null
 if(walker.driving)poseRover(walker.driving)
 updateHoods()
-let w=walker,A=cos(w.a),B=sin(w.a),f=min(W*.73,H*1.13),eye=walkEye(),h=H*(.5+w.pitch)
+let w=onFootCamera(walker),A=cos(w.a),B=sin(w.a),f=min(W*.73,H*1.13),eye=walkEye(),h=H*footHorizon(w)
 function project(x,y,z){
 let dx=x-w.x,dz=z-w.z
 return [dx*A+dz*B,dz*A-dx*B,eye-y]
@@ -5556,6 +6735,13 @@ return false
 }
 let models=walkModels().filter(p=>!(w.cab&&w.driving===p)&&project(p.x,0,p.z)[0]>-p.L-p.B&&Math.hypot(p.x-w.x,p.z-w.z)<130&&!behindWall(p))
 if(moon||w.inside)for(let p of models)parkedFootprint(p,project,poly)
+if(w.follow){
+ w.scenery=walker.scenery
+ if(w.follow>=2.6){
+ for(let i=0;i<4;i++)slab(walker.x,walker.z,.36-i*.05,.32-i*.05,'#04111825',.014)
+ models.push(driverMesh(walker))
+ }
+}
 
 
 
@@ -5620,8 +6806,8 @@ if(matPass)coat(ww,hh,w.inside,true);else raster.putImageData(pixels,0,0);ctx.dr
 }
 ctx.save();ctx.textAlign='center';ctx.font='bold 12px Segoe UI, sans-serif'
 for(let p of models){
-if(w.driving===p)continue
-let center=project(p.x,p.rover?2.8:p.rig?1.82:p.plane&&p.data.plane>=5?ships[p.data.plane-5].height/1000+.5:p.plane?3.5:2.05,p.z)
+if(p.actor||w.driving===p)continue
+let center=project(p.x,p.rover?2.8:p.rig?1.82:p.plane&&p.data.plane>=5&&p.data.plane<8?ships[p.data.plane-5].height/1000+.5:p.plane?3.5:2.05,p.z)
 if(center[0]<2||center[0]>20)continue
 let [x,y]=point(center),text=p.label.toUpperCase()+'   /   '+p.name,l=ctx.measureText(text).width/2+12
 box(x-l,y-15,l*2,25,'#06110ee0');ctx.fillStyle='#89ffae';ctx.fillText(text,x,y+2)
@@ -5629,11 +6815,11 @@ box(x-l,y-15,l*2,25,'#06110ee0');ctx.fillStyle='#89ffae';ctx.fillText(text,x,y+2
 ctx.restore()
 let p=nearest()
 $('board').hidden=!p
-if(p)$('board').textContent=p.rover?'Drive '+p.name+' · E':p.rig?'Use engine stand · E':moon&&w.inside?'Tune rocket · E':p.rig?'Use engine stand · E':'Get in · '+p.name+'  [E]'
+if(p)$('board').textContent=keyHint(p.rover?'Drive '+p.name+' · E':p.rig?'Use engine stand · E':moon&&w.inside?'Tune rocket · E':p.rig?'Use engine stand · E':'Get in · '+p.name+'  [E]')
 $('walkHood').hidden=!p||p.plane||!!p.rig||!!p.rover
-if(p)$('walkHood').textContent=(p.open?'Close':'Open')+' hood · H'
+if(p)$('walkHood').textContent=keyHint((p.open?'Close':'Open')+(backBay(p?.data||{})?' rear hood · H':' hood · H'))
 $('door').hidden=!w.inside&&!byDoor()
-$('door').textContent=moon?w.inside?'Pad 01 · G':'Lunar garage · G':w.inside?'Outside · G':'Garage · G'
+$('door').textContent=keyHint(moon?w.inside?'Pad 01 · G':'Lunar garage · G':w.inside?'Outside · G':'Garage · G')
 if(w.driving)roverHUD(w)
 if(!w.inside){
 let distance=(x,z)=>{
@@ -5646,19 +6832,19 @@ $('walkRange').textContent='Garage · '+(moon?distance(18,0):distance(shopX,11))
 
 function frame(now){
 let dt=min(.075,(now-last)/1000);last=now
-if(!$('help').open){while(dt>0){let step=min(.005,dt)
+if(!$('help').open&&!bindMenu.open){while(dt>0){let step=min(.005,dt)
 if(!moon&&!walker&&rocket()&&flying&&warp>1&&alt>75){
 let left=step*warp
 while(left>0&&alt>75){let t=min(.025,left);physics(t);left-=t}
 if(alt<=75){warp=1;$('warp').textContent='Time ×1'}
-}else physics(step)
+}else if(dragRace)dragStep(step);else physics(step)
 dt-=step}}
 if(walker){size('view');drawWalking();lensFinish();blendView(performance.now());requestAnimationFrame(frame);return}
 $('enterShop').hidden=!nearShop()
-$('reverse').textContent=reverse?'Forward':'Reverse';readouts();if(orbit&&!road)yaw+=.006*cfg.orbitRate*.01;audioTick();size('view');if(road)highway();else stand();lensFinish();blendView(performance.now());if(telemetry)updateStats();else chart()
+$('reverse').textContent=reverse?'Forward':'Reverse';readouts();if(orbit&&!road&&!bindMenu.open)yaw+=.006*cfg.orbitRate*.01;audioTick();size('view');if(road)highway();else stand();lensFinish();blendView(performance.now());if(telemetry)updateStats();else chart()
 for(let [id,t] of Object.entries({rpm:round(rev),speed:rocket()&&alt>=100000?(Math.hypot(v,climb)/1000).toFixed(2):round(displaySpeed()),gear:jet()?jetCount():gearText(),torque:rocket()?round(delta):roadRocket()&&!hybrid()?round(100*motorFuel/cfg.rcTank):jet()?round(spool*100):round(outputT),power:jet()?thrust.toFixed(1):round(hp(outputT,rev)),temp:jet()?jetTemp():round(heat)}))$(id).textContent=t
 $('bar').style.width=throttle*100+'%'
-$('note').textContent=crashed?hitName+' · Wrecked · R to repair':clock<until?notice:roadRocket()&&!road?'':roadRocket()&&road&&motorFuel<=0?mixedPods()?'Rockets empty · Jets available · R to refill':'Rocket tank empty · R resets and refills':rocket()?flying?airborne?(alt>=100000?'SPACE · '+(alt/1000).toFixed(1)+' km':peakMach>=20?'Mach 20 reached':''):'Hold W to launch':'':flying&&stall?'Stall · Lower nose and add power':flying&&alt===0&&v<1&&on?'Hold W for takeoff':!on?'Ignition off':(slow||inspect)&&!road?'Slow motion · '+cfg.slowRate+'%':nearShop()?'':off?'Off track · Reduced grip':spin?'Wheelspin':jet()?reheat>.25?'Afterburner':spool>.98?'Full thrust':throttle>spool+.08?'Spooling up':'':rev>limit-100?'Rev limiter':''
+$('note').textContent=keyHint(crashed?hitName+' · Wrecked · R to repair':clock<until?notice:roadRocket()&&!road?'':roadRocket()&&road&&motorFuel<=0?mixedPods()?'Rockets empty · Jets available · R to refill':'Rocket tank empty · R resets and refills':rocket()?flying?airborne?(alt>=100000?'SPACE · '+(alt/1000).toFixed(1)+' km':peakMach>=20?'Mach 20 reached':''):'Hold W to launch':'':flying&&heli()?(stall?'Low lift · Check power and payload':!on?'Engine off':(!airborne?(held('gas')&&rev>limit*.74?'Low lift · Reduce payload or add power':'W to lift'):v<.5&&abs(climb)<.4?'Hover':climb<-.5?'Descending':climb>.5?'Climbing':'Cruise')+' · '+round(rotorRPM())+' rotor rpm · '+alt.toFixed(1)+' m'):flying&&stall?'Stall · Lower nose and add power':flying&&alt===0&&v<1&&on?'Hold W for takeoff':!on?'Ignition off':(slow||inspect)&&!road?'Slow motion · '+cfg.slowRate+'%':nearShop()?'':off?'Off track · Reduced grip':spin?'Wheelspin':jet()?reheat>.25?'Afterburner':spool>.98?'Full thrust':throttle>spool+.08?'Spooling up':'':rev>limit-100?'Rev limiter':'')
 for(let id of ['gas','brake','left','right','liftUp','liftDown','subBoost'])$(id).classList.toggle('held',!!held(id))
 requestAnimationFrame(frame)
 }
@@ -5726,7 +6912,7 @@ $('moonStock').onclick=()=>lunarSetup(2)
 $('moonTrip').onclick=()=>lunarMode(moon?'earth':'approach')
 $('moonFlight').onclick=()=>{if(!moon)lunarMode('approach');else if(crashed)resetRun();else if(!airborne)lunarGarage();else lunarMode('earth')}
 $('guideMoon').onclick=()=>{if(crashed)resetRun();else if(airborne){moonAuto=!moonAuto;transfer=moonAuto&&padRange()>8;if(!moonAuto)manualRun=true}else toggleWalk()}
-$('rockets').onclick=()=>{if(moon)return lunarMode('earth');if(cfg.plane<5){set('plane',7);shipPreset()}hangar=true;mode('garageView')}
+$('rockets').onclick=()=>{if(moon)return lunarMode('earth');if((cfg.plane<5||heli())){set('plane',7);shipPreset()}hangar=true;mode('garageView')}
 $('launch').onclick=()=>moon?lunarMode('pad'):mode('fly')
 $('warp').onclick=()=>{warp=warp===1?10:warp===10?50:1;$('warp').textContent='Time ×'+warp}
 group('jetPanel',[
@@ -5751,6 +6937,7 @@ proMode=false;showStats(false);page('mounts');showPage()
 }
 function mountView(){
 transition();if(!garage){hangar=false;mode('garageView');openMounts()}
+
 if(hood)toggleHood()
 cameraReset();yaw=-.99;pitch=.36
 }
@@ -5793,6 +6980,64 @@ $('inspectPods').onclick=()=>mode('bench',hybrid())
 $('swapMotor').onclick=()=>selectDrive(jetCar()&&!roadRocket()?0:1)
 $('combine').onclick=()=>selectDrive(2)
 $('regular').onclick=()=>selectDrive(0)
+// Linked controls keep the original field, visibility rules and input handler.
+function findSettings(){
+ let query=$('findTune').value.trim().toLowerCase(),box=$('foundTunes')
+ $('builder').classList.toggle('finding',!!query)
+ box.replaceChildren()
+ if(!query)return
+ let entries=[]
+ for(let [id,field] of Object.entries(fields)){
+  let el=$(id)
+  if(!el||!el.closest('.field')||el.parentElement.hidden)continue
+  let parent=el.parentElement.parentElement.id,base=parent.replace(/^pro_/,'')
+  if(parent==='marine'&&!boating||base==='car'&&boating||boating&&['coach','chassis','wheels'].includes(base))continue
+  if(parent==='jetPanel'&&(!jet()&&!hybrid()||rocket()||roadRocket()&&!mixedPods())||parent==='rcPanel'&&!roadRocket())continue
+  if(['mainRocket','moonLanding','moonStyle'].includes(parent)&&!rocket())continue
+  if(parent.startsWith('moon')&&!moon)continue
+  if(['assistControl','podPositions','podControls'].includes(parent)&&!carJets())continue
+  if(jet()&&!jetCar()&&panels.includes(base)||jetCar()&&['engine','induction','combustion','pipesTab'].includes(base))continue
+  let category=panels.includes(base)?$(base+'Tab').textContent:parent==='marine'?'Boat':parent.startsWith('moon')?'Lunar':parent==='mainRocket'||parent==='rcPanel'?'Rocket':'Jet'
+  let label=el.labels?.[0]?.cloneNode(true)
+  if(!label)continue
+  label.querySelector('output')?.remove()
+  let title=label.textContent.trim(),group=category+(parent.startsWith('pro_')?' · Advanced':'')
+  let options=field.select?[...el.options].map(o=>o.text).join(' '):''
+  let aliases=id==='ers'?' KERS recovery regenerative braking regen hybrid battery flywheel energy assist power capacity starting charge':id.startsWith('ers')?' ERS KERS energy recovery':''
+  let terms=(title+' '+id+' '+options+' '+group+aliases).toLowerCase()
+  if(!query.split(/\s+/).every(w=>terms.includes(w)))continue
+  entries.push({el,id,field,title,group,score:title.toLowerCase().includes(query)?0:field.select?2:1})
+ }
+ let count=document.createElement('small')
+ count.textContent=entries.length?entries.length+' matching settings':'No matches in this setup'
+ box.append(count)
+ for(let {el,id,field,title,group} of entries.sort((a,b)=>a.score-b.score)){
+  let row=document.createElement('div'),label=document.createElement('label'),copy=el.cloneNode(true),out=document.createElement('output'),cat=document.createElement('small')
+  row.className='field';cat.textContent=group
+  label.textContent=title;copy.id='match_'+id;label.htmlFor=copy.id;copy.value=el.value
+  if(!field.select){out.textContent=el.value+field.unit;label.append(out)}
+  copy.oninput=()=>{
+   el.value=copy.value;el.oninput()
+   if(field.select){findSettings();$('foundTunes').scrollTop=0}
+   else out.textContent=el.value+field.unit
+  }
+  row.append(cat,label,copy);box.append(row)
+ }
+}
+function clearFinder(){
+ if(!$('findTune').value||!$('foundTunes').replaceChildren)return
+ $('findTune').value='';findSettings()
+}
+$('findTune').oninput=findSettings
+$('findTune').onfocus=()=>{keys={};slow=false}
+$('findTune').onkeydown=e=>{
+ e.stopPropagation()
+ if(e.code==='Escape'){clearFinder();e.target.blur()}
+ if(e.code==='Enter')$('foundTunes').querySelector('input,select')?.focus()
+}
+$('clearFind').onclick=()=>{clearFinder();$('findTune').focus()}
+
+
 initExpert()
 for(let [id,parent] of [['motorHint','engine'],['boostHint','pro_induction']]){let el=document.createElement('p');el.id=id;$(parent).append(el)}
 build();mode("garageView");let last=performance.now();requestAnimationFrame(frame)
